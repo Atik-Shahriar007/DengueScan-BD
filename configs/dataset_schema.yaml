@@ -1,0 +1,164 @@
+# =============================================================================
+# DengueScan-BD Dataset Schema & Source Registry Specification (Milestone 1)
+# =============================================================================
+# IMPORTANT GOVERNANCE RULES:
+# 1. Original labels, class IDs, splits, and source provenance MUST be preserved.
+# 2. Do NOT merge classes across datasets solely based on similar names.
+# 3. Keep VisText-Mosquito water surface segmentation strictly separate from
+#    YOLO bounding-box object detection.
+# 4. Unified training taxonomy remains LOCKED (`UNFINALIZED_PENDING_AUDIT`)
+#    until raw dataset audit reports are generated and human-approved.
+# =============================================================================
+
+schema_version: "1.0.0"
+project: "DengueScan-BD"
+
+scientific_constraints:
+  primary_task: "yolo_object_detection"
+  water_verification_pipeline: "separate_segmentation_pipeline"
+  claims_larvae_or_mosquito_presence: false
+  claims_dengue_outbreak_prediction: false
+
+pipelines:
+  object_detection:
+    description: "2D bounding-box detection of potential mosquito breeding habitat containers and environments."
+    expected_yolo_geometry: "bbox"
+    reject_polygon_annotations: true
+  water_segmentation:
+    description: "Separate 2D polygon segmentation of visible water surfaces inside candidate containers."
+    expected_yolo_geometry: "polygon"
+    merge_into_object_detection: false
+
+sources:
+  vistext_mosquito_det:
+    display_name: "VisText-Mosquito / MED-SAM (Breeding Place Detection)"
+    dataset_family: "vistext_mosquito_med_sam"
+    aliases:
+      - "VisText-Mosquito"
+      - "MED-SAM"
+    identity_note: "VisText-Mosquito (Mendeley V2-V3 / CVPRW 2026) and MED-SAM (Mendeley V1) are successive releases of the same dataset, not two independent datasets."
+    pipeline_role: "object_detection"
+    raw_subdir: "vistext_mosquito_det"
+    provider: "Mendeley Data"
+    url: "https://data.mendeley.com/datasets/rtsfh7jh7p"
+    doi: "10.17632/rtsfh7jh7p.3"
+    export_version: "V3 (verify against local archive)"
+    license: "CC BY 4.0"
+    country_context: "Bangladesh"
+    expected_format: "auto"
+    published_reference_classes_unverified_locally:
+      - "Coconut-Exocarp"
+      - "Vase"
+      - "Tire"
+      - "Drain-Inlet"
+      - "Bottle"
+    verified_local_classes: null
+
+  vistext_mosquito_water_seg:
+    display_name: "VisText-Mosquito / MED-SAM (Water Surface Segmentation)"
+    dataset_family: "vistext_mosquito_med_sam"
+    aliases:
+      - "VisText-Mosquito Water Surface Segmentation"
+      - "MED-SAM Water Surface Segmentation"
+    identity_note: "Water surface segmentation component of VisText-Mosquito / MED-SAM. Must remain isolated from object_detection splits."
+    pipeline_role: "water_segmentation"
+    raw_subdir: "vistext_mosquito_water_seg"
+    provider: "Mendeley Data"
+    url: "https://data.mendeley.com/datasets/rtsfh7jh7p"
+    doi: "10.17632/rtsfh7jh7p.3"
+    export_version: "V3 (verify against local archive)"
+    license: "CC BY 4.0"
+    country_context: "Bangladesh"
+    expected_format: "auto"
+    published_reference_classes_unverified_locally:
+      - "vase_with_water"
+      - "tire_with_water"
+    verified_local_classes: null
+
+  dengue_breeding_site_rf:
+    display_name: "DengueBreedingSite (Roboflow)"
+    dataset_family: "dengue_breeding_site"
+    aliases:
+      - "DengueBreedingSite"
+    identity_note: "Exact Roboflow workspace URL, export version, license, and class definitions must be extracted from local README.roboflow.txt and data.yaml during audit."
+    pipeline_role: "object_detection"
+    raw_subdir: "dengue_breeding_site_rf"
+    provider: "Roboflow"
+    url: "PENDING_LOCAL_AUDIT"
+    doi: null
+    export_version: "PENDING_LOCAL_AUDIT"
+    license: "PENDING_LOCAL_AUDIT"
+    country_context: "PENDING_LOCAL_AUDIT"
+    expected_format: "auto"
+    published_reference_classes_unverified_locally: []
+    verified_local_classes: null
+
+  mosquito_breeding_habitats_v3_rf:
+    display_name: "Mosquito Breeding Habitats Vol. 3 (Roboflow)"
+    dataset_family: "mosquito_breeding_habitats_v3"
+    aliases:
+      - "Mosquito Breeding Habitats vol. 3"
+    identity_note: "Roboflow Universe dataset by Fumigation Robot. Exact exported version (v1 vs v2) and pre-applied Roboflow augmentations must be verified locally."
+    pipeline_role: "object_detection"
+    raw_subdir: "mosquito_breeding_habitats_v3_rf"
+    provider: "Roboflow Universe"
+    url: "https://universe.roboflow.com/fumigation-robot/mosquito-breeding-habitats-vol.-3"
+    doi: null
+    export_version: "PENDING_LOCAL_AUDIT"
+    license: "CC BY 4.0"
+    country_context: "PENDING_LOCAL_AUDIT"
+    expected_format: "auto"
+    published_reference_classes_unverified_locally:
+      - "bush"
+      - "potted_plants"
+      - "probable-stagnant-water-waist"
+      - "puddle"
+      - "water_features"
+    verified_local_classes: null
+
+validation_rules:
+  supported_image_extensions:
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".bmp"
+    - ".webp"
+    - ".tif"
+    - ".tiff"
+  supported_annotation_formats:
+    - "yolo"
+    - "coco"
+    - "voc"
+  bbox_constraints:
+    normalized_min: 0.0
+    normalized_max: 1.0
+    coordinate_tolerance_epsilon: 0.0001
+    min_positive_dimension: 0.000001
+    tiny_box_area_warning_threshold: 0.0001
+    full_image_box_area_warning_threshold: 0.98
+  polygon_constraints:
+    min_vertices: 3
+    normalized_min: 0.0
+    normalized_max: 1.0
+    coordinate_tolerance_epsilon: 0.0001
+  duplicate_detection:
+    exact_hash_algorithm: "sha256"
+    enable_perceptual_hash: true
+    perceptual_hash_algorithm: "dhash_64"
+    near_duplicate_max_hamming_distance: 4
+  required_record_provenance_fields:
+    - "source_id"
+    - "dataset_family"
+    - "pipeline_role"
+    - "original_split"
+    - "relative_image_path"
+    - "sha256"
+    - "original_class_id"
+    - "original_class_name"
+
+unified_taxonomy:
+  status: "UNFINALIZED_PENDING_AUDIT"
+  allow_automatic_name_merging: false
+  human_approval_required: true
+  canonical_classes: []
+  class_mappings: {}
