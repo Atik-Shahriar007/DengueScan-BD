@@ -1,0 +1,129 @@
+# =============================================================================
+# DengueScan-BD .gitignore
+# =============================================================================
+
+# --- Byte-compiled / Python packaging ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Virtual environments ---
+.venv/
+venv/
+ENV/
+env/
+.conda/
+
+# --- Testing, linting, and type-checking caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+.hypothesis/
+
+# --- Jupyter / Google Colab artifacts ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+colab_drive_mount/
+
+# --- Datasets (never commit raw, interim, or processed imagery/annotations) ---
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+*.tfrecord
+*.parquet
+*.feather
+*.h5
+*.hdf5
+
+# Common archive formats used for dataset downloads
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Common image/video formats outside explicitly tracked docs/assets
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.bmp
+data/**/*.tif
+data/**/*.tiff
+data/**/*.webp
+data/**/*.mp4
+data/**/*.avi
+data/**/*.mov
+
+# --- Model weights, checkpoints, and Training/YOLO outputs ---
+models/*
+!models/registry.json
+!models/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.tflite
+*.safetensors
+*.weights
+*.pb
+runs/
+wandb/
+mlruns/
+lightning_logs/
+
+# --- Generated audit reports & scratch outputs ---
+reports/audit/*
+!reports/audit/.gitkeep
+outputs/
+tmp/
+scratch/
+
+# --- Secrets, credentials, and environment variables ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+*secret*
+
+# --- OS and IDE files ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

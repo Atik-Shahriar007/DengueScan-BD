@@ -1,0 +1,5 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Tracked metadata registry for trained model artifacts stored externally (e.g., Google Drive). Model weights (.pt, .onnx) must never be committed to Git.",
+  "models": []
+}

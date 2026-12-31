@@ -1,0 +1,4 @@
+# Local development, testing, and linting dependencies
+-r base.txt
+pytest>=8.0.0,<10.0.0
+ruff>=0.4.0,<1.0.0

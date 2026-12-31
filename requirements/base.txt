@@ -1,0 +1,4 @@
+# Core lightweight dependencies for dataset auditing, validation, and utilities
+numpy>=1.26.0,<3.0.0
+Pillow>=10.0.0,<14.0.0
+PyYAML>=6.0.1,<7.0.0

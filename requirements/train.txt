@@ -1,0 +1,9 @@
+# Google Colab / GPU training dependencies (extends base.txt)
+-r base.txt
+ultralytics>=8.3.0,<8.5.0
+opencv-python-headless>=4.9.0,<5.0.0
+pandas>=2.1.0,<3.0.0
+scikit-learn>=1.4.0,<2.0.0
+matplotlib>=3.8.0,<4.0.0
+onnx>=1.16.0,<2.0.0
+onnxruntime>=1.17.0,<2.0.0

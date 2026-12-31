@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "denguescan"
+version = "0.1.0"
+description = "Computer-vision-based mosquito breeding habitat monitoring and dataset validation pipeline for Bangladesh."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "DengueScan-BD Team" }
+]
+keywords = [
+    "computer-vision",
+    "object-detection",
+    "yolo",
+    "mosquito-breeding-habitats",
+    "dengue",
+    "bangladesh",
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "Pillow>=10.0.0",
+    "PyYAML>=6.0.1",
+]
+
+[project.optional-dependencies]
+train = [
+    "ultralytics>=8.3.0",
+    "opencv-python-headless>=4.9.0",
+    "pandas>=2.1.0",
+    "scikit-learn>=1.4.0",
+    "matplotlib>=3.8.0",
+]
+app = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.29.0",
+    "pydantic>=2.6.0",
+    "python-multipart>=0.0.9",
+    "onnxruntime>=1.17.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+denguescan-audit = "denguescan.data.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
