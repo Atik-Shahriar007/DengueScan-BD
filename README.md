@@ -2,35 +2,35 @@
 
 **Computer-Vision-Based Potential Mosquito Breeding Habitat Monitoring for Bangladesh**
 
-DengueScan-BD is a reproducible computer-vision research and engineering project focused on detecting **potential mosquito breeding habitat objects and environments** from ground and urban/peri-urban imagery to support targeted environmental inspection and vector-control workflows in Bangladesh.
+DengueScan-BD is a reproducible computer-vision research and engineering project focused on detecting **potential mosquito breeding habitat objects and visual habitat indicators** from ground and urban/peri-urban imagery to support targeted environmental inspection and vector-control workflows in Bangladesh.
 
 ---
 
 ## Scientific Scope & Explicit Non-Claims
 
-To ensure academic rigor and responsible public-health interpretation, DengueScan-BD enforces strict boundaries on what its models measure:
+To ensure academic rigor and responsible public-health interpretation, DengueScan-BD enforces strict boundaries on what its models and dataset annotations measure:
 
-1. **Potential Habitat Object Detection (Primary Pipeline):** The primary YOLO-based object detection pipeline identifies physical containers and environmental features capable of holding water or sheltering vectors (e.g., discarded tires, coconut shells/exocarps, vases/pots, bottles, open drain inlets, puddles).
-2. **Water Verification / Surface Segmentation (Separate Pipeline):** Identifying visible water surfaces inside containers is treated as a **separate downstream segmentation/verification pipeline**, never conflated with bounding-box object detection annotations.
-3. **No Entomological Confirmation From Imagery Alone:** Detecting a container or a stagnant-water-like surface **does not prove** that *Aedes* mosquitoes, eggs, or larvae are physically present.
-4. **No Outbreak Prediction Claims:** Visual habitat detection estimates environmental container/habitat exposure in inspected imagery; it **does not predict dengue outbreaks or clinical incidence** without independent entomological and epidemiological ground-truth data.
+1. **Potential Habitat Object Detection (Primary Pipeline):** The primary YOLO-based object detection pipeline identifies **suspected breeding-site objects** and physical environments capable of holding water or sheltering vectors (e.g., discarded tires, coconut shells/exocarps, vases/pots, bottles, open drain inlets, puddles).
+2. **Water Verification / Surface Segmentation (Separate Pipeline):** Identifying visible water surfaces inside containers is treated as a **separate downstream segmentation/verification pipeline**, never mixed into 2D bounding-box object detection annotations.
+3. **What Visual Detection Cannot Establish:** Detecting a potential breeding habitat or stagnant-water-like surface acts solely as a **visual habitat indicator**. Imagery alone **does not prove**:
+   - That mosquito larvae or pupae are present.
+   - That any mosquito species is *Aedes aegypti* or *Aedes albopictus*.
+   - That active dengue virus transmission is occurring.
+   - That a location has a confirmed or impending dengue outbreak.
 
 ---
 
-## Core Datasets (Phase 1 Scope)
+## Core Raw Dataset Archives (Google Drive Storage)
 
-Milestone 1 registers three core dataset sources (and strictly separates object detection from water segmentation):
+All three raw dataset ZIP archives are stored in Google Drive ([shared folder](https://drive.google.com/drive/folders/1TOMKBYftiW3AvCKMm5umQgrSTUFpUdBT?usp=sharing)) under `DengueScan-BD/raw/` (exact folder name `raw`):
 
-| Source ID | Dataset Name | Pipeline Role | Provenance & License Status |
+| Dataset | Exact Raw Archive Filename in `DengueScan-BD/raw/` | Source & Export Format | Pipeline Role & Handling |
 |---|---|---|---|
-| `vistext_mosquito_det` | **VisText-Mosquito / MED-SAM** *(Breeding Place Detection subset)* | Object Detection (Primary) | Mendeley Data (`10.17632/rtsfh7jh7p.3`), CVPRW 2026 — **CC BY 4.0** *(Note: VisText-Mosquito and MED-SAM refer to successive releases of the same dataset, not two independent datasets.)* |
-| `vistext_mosquito_water_seg` | **VisText-Mosquito / MED-SAM** *(Water Surface Segmentation subset)* | Water Segmentation (Separate Pipeline) | Mendeley Data (`10.17632/rtsfh7jh7p.3`) — **CC BY 4.0** *(Kept strictly isolated from object detection splits.)* |
-| `dengue_breeding_site_rf` | **DengueBreedingSite** (Roboflow) | Object Detection (Primary) | Roboflow export — exact workspace URL, export version, license, and class list marked `PENDING_LOCAL_AUDIT` until parsed from local `README.roboflow.txt` / `data.yaml`. |
-| `mosquito_breeding_habitats_v3_rf` | **Mosquito Breeding Habitats Vol. 3** (Roboflow) | Object Detection (Primary) | Roboflow Universe (`fumigation-robot/mosquito-breeding-habitats-vol.-3`) — **CC BY 4.0** *(Exact exported version and split counts verified during local audit.)* |
+| **Dataset A — DengueBreedingSite** | `DengueBreedingSite.v1i.yolov8.zip` | Roboflow Universe (`v1i`, YOLOv8) | `object_detection` — workspace URL, license, and exact class list extracted during Colab archive audit (`PENDING_COLAB_EXECUTION`). |
+| **Dataset B — Mosquito Breeding Habitats Vol. 3** | `Mosquito Breeding Habitats vol. 3.v2i.yolov8.zip` | Roboflow Universe (`v2i`, YOLOv8, *Fumigation Robot*, **CC BY 4.0**) | `object_detection` — exact `v2i` split counts and Roboflow preprocessing/augmentation notes verified during Colab audit. |
+| **Dataset C — VisText-Mosquito V3** | `VisText-Mosquito A Multimodal Dataset for Mosquito.zip` | Mendeley Data V3 (`doi:10.17632/rtsfh7jh7p.3`, **CC BY 4.0**) | Composite bundle containing:<br>1. `Breeding Place Detection.zip` (`object_detection`)<br>2. `Water Surface Segmentation.zip` (`water_segmentation` — **kept strictly separate**)<br>3. `image_discription.csv` (multimodal text table inspected separately) |
 
-> **Taxonomy Policy:** Original source labels and dataset provenance are preserved verbatim during auditing. A unified training taxonomy will **not** be finalized until raw dataset auditing is completed and class definitions/visual samples are reviewed.
-
-See [`docs/dataset_sources.md`](docs/dataset_sources.md) and [`configs/dataset_schema.yaml`](configs/dataset_schema.yaml) for full dataset specifications.
+> **Taxonomy & Splitting Governance:** Original source class IDs and names are preserved verbatim (`configs/dataset_schema.yaml` locks `unified_taxonomy.status: UNFINALIZED_PENDING_AUDIT`). Preliminary cross-dataset class comparisons are marked `PROPOSED — REQUIRES MANUAL REVIEW`, and final train/val/test splits are deferred until duplicate/leakage clusters and class semantics are reviewed.
 
 ---
 
@@ -39,109 +39,92 @@ See [`docs/dataset_sources.md`](docs/dataset_sources.md) and [`configs/dataset_s
 ```text
 DengueScan-BD/
 ├── configs/
-│   └── dataset_schema.yaml       # Source registry, validation rules & unfinalized taxonomy lock
+│   └── dataset_schema.yaml       # Drive archive layout, source registry & taxonomy lock
 ├── data/
-│   ├── README.md                 # Local & Google Drive storage layout instructions
-│   ├── raw/                      # Untouched source archives/exports (git-ignored)
+│   ├── README.md                 # Google Drive & local storage, safe extraction & report paths
+│   ├── raw/                      # Untouched local raw archives/exports (git-ignored)
 │   ├── interim/                  # Audited & source-tagged intermediate records (git-ignored)
-│   └── processed/                # Final leak-free YOLO splits (git-ignored)
+│   └── processed/                # Extracted audit workspaces & future splits (git-ignored)
 ├── docs/
 │   ├── architecture.md           # Hybrid Colab + local architecture & two-pipeline design
-│   ├── dataset_sources.md        # Dataset provenance, versions, licenses & limitations
-│   ├── dataset_card.md           # Academic dataset card template
-│   └── experiment_log.md         # Reproducible training & evaluation log template
+│   ├── dataset_sources.md        # Dataset provenance, archive contents, licenses & open questions
+│   ├── dataset_card.md           # Academic dataset card & audit scope documentation
+│   └── experiment_log.md         # Reproducible audit & training experiment log
 ├── models/
 │   └── registry.json             # Tracked model metadata & checksums (weights git-ignored)
-├── notebooks/                    # Exploratory audit & Google Colab training notebooks
+├── notebooks/
+│   └── 01_eda_and_audit.ipynb    # Milestone 2 Colab & local archive inspection, audit & visual EDA
 ├── reports/
-│   └── audit/                    # Generated JSON/Markdown dataset audit outputs (git-ignored)
+│   ├── audit/                    # CLI JSON/Markdown audit outputs (git-ignored)
+│   └── dataset_audit/            # Milestone 2 notebook report suite outputs (git-ignored)
 ├── requirements/
 │   ├── base.txt                  # Core lightweight dataset validation dependencies
+│   ├── eda.txt                   # EDA & visualization dependencies (matplotlib, pandas)
 │   ├── train.txt                 # Google Colab / GPU YOLO training dependencies
 │   ├── app.txt                   # Planned FastAPI + ONNX local web app dependencies
-│   └── dev.txt                   # Testing & linting dependencies (pytest, ruff)
+│   └── dev.txt                   # Testing, notebook execution & linting (pytest, nbclient, ruff)
 ├── src/
 │   └── denguescan/
-│       ├── data/                 # Dataset audit, format parsers, duplicate hashing & CLI
+│       ├── data/                 # Archive inspector, safe extractor, CSV & image auditor, EDA plots
 │       ├── evaluation/           # Evaluation & slice analysis (Phase 3)
 │       ├── models/               # Inference wrappers (Phase 4)
 │       └── utils/                # Shared configuration & logging helpers
 ├── app/                          # Planned FastAPI + responsive web frontend (Phase 4)
-├── tests/                        # Automated unit tests
+├── tests/                        # Unit & end-to-end notebook execution tests
 └── pyproject.toml                # Package metadata, CLI entrypoints & tool config
 ```
 
 ---
 
-## Hybrid Google Colab & Local Development Workflow
+## Running Milestone 2: Dataset Audit & Visual EDA Notebook
 
-- **Google Drive + Google Colab (Training & Storage):** Raw datasets, processed training archives, training checkpoints, and exported weights (`.pt`, `.onnx`) reside on Google Drive and are trained on Colab GPUs.
-- **GitHub + Local Machine (Code, Audit, Evaluation & Web App):** Source code, schema specifications, dataset audit tooling, unit tests, experiment logs, `models/registry.json`, and the planned FastAPI geolocated monitoring web application live in this repository.
-- **Strict Git Hygiene:** Large datasets, image files under `data/`, model weights, caches, and secrets are excluded via [`.gitignore`](.gitignore).
+### Option A — Google Colab (Recommended for Drive-Hosted Raw Archives)
 
----
+1. Ensure your Google Drive contains `MyDrive/DengueScan-BD/raw/` (or add a shortcut to `My Drive` from the [shared Drive folder](https://drive.google.com/drive/folders/1TOMKBYftiW3AvCKMm5umQgrSTUFpUdBT?usp=sharing)) with all three `.zip` files inside `raw/`.
+2. Open [`notebooks/01_eda_and_audit.ipynb`](notebooks/01_eda_and_audit.ipynb) in Google Colab (**File -> Open notebook -> GitHub -> `Atik-Shahriar007/DengueScan-BD`**).
+3. Run all cells sequentially:
+   - **Section 1** clones the repo (if needed), mounts Google Drive at `/content/drive`, verifies `/content/drive/MyDrive/DengueScan-BD/raw/`, and allows overriding `CUSTOM_PROJECT_DATA_ROOT` if your Drive folder is at a different path.
+   - **Sections 2–3** inspect all three ZIP archives read-only and extract them safely (with Zip-Slip protection and non-overwriting checks) into `/content/drive/MyDrive/DengueScan-BD/processed/`.
+   - **Sections 4–7** compute per-dataset statistics, overlay bounding boxes and separate water-segmentation polygons, analyze exact (`SHA-256`) and perceptual (`dHash`) duplicate/leakage clusters, and inspect VisText's `image_discription.csv`.
+   - **Section 8** writes structured JSON and Markdown reports to `/content/drive/MyDrive/DengueScan-BD/reports/dataset_audit/`:
+     ```text
+     reports/dataset_audit/
+     ├── dengue_breeding_site/{audit_report.json, audit_report.md}
+     ├── mosquito_breeding_habitats_v3/{audit_report.json, audit_report.md}
+     ├── vistext_mosquito_v3/{audit_report.json, audit_report.md, ...}
+     └── combined_summary.md
+     ```
 
-## Quickstart: Local Environment & Dataset Audit Tool
-
-### 1. Set Up Python Environment
-
-Requires **Python 3.10+**.
+### Option B — Local Execution & CLI Audit
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements/dev.txt
-pip install -e .
+pip install --no-build-isolation --no-deps -e .
 ```
 
-### 2. Place Raw Datasets Under `data/raw/`
-
-Follow [`data/README.md`](data/README.md) to unpack raw datasets into their dedicated source subdirectories:
-
-```text
-data/raw/
-├── vistext_mosquito_det/
-├── vistext_mosquito_water_seg/
-├── dengue_breeding_site_rf/
-└── mosquito_breeding_habitats_v3_rf/
-```
-
-### 3. Run Dataset Audit & Validation
-
-Audit a single raw dataset export (auto-detects YOLO, COCO JSON, or Pascal VOC XML, plus `data.yaml` and `README.roboflow.txt`):
-
-```bash
-denguescan-audit \
-  --dataset-dir data/raw/vistext_mosquito_det \
-  --source-id vistext_mosquito_det \
-  --pipeline-role object_detection \
-  --output-json reports/audit/vistext_mosquito_det.json \
-  --output-md reports/audit/vistext_mosquito_det.md
-```
-
-Or batch-audit all present datasets registered in `configs/dataset_schema.yaml` (including cross-dataset duplicate checks):
-
-```bash
-denguescan-audit \
-  --schema configs/dataset_schema.yaml \
-  --raw-root data/raw \
-  --output-json reports/audit/full_audit.json \
-  --output-md reports/audit/full_audit.md
-```
-
-### 4. Run Tests & Linter
-
-```bash
-pytest
-ruff check src tests
-```
+- **Run Notebook Locally:** Place the three raw ZIPs in `data/raw/` (or export `DENGUESCAN_DATA_ROOT=/path/to/DengueScan-BD`) and open `notebooks/01_eda_and_audit.ipynb` in Jupyter.
+- **Run CLI Directly on Extracted Directories:**
+  ```bash
+  denguescan-audit \
+    --schema configs/dataset_schema.yaml \
+    --raw-root data/processed \
+    --output-json reports/audit/full_audit.json \
+    --output-md reports/audit/full_audit.md
+  ```
+- **Run Automated Tests & Linter (includes full synthetic notebook execution):**
+  ```bash
+  pytest -v
+  ruff check src tests
+  ```
 
 ---
 
 ## Roadmap
 
-- [x] **Milestone 1 (Phase 0 / Phase 1a):** Repository foundation, dataset provenance & schema specification, and automated dataset audit/validation CLI.
-- [ ] **Milestone 2 (Phase 1b):** Execute raw audit on the 3 core datasets, inspect class semantics & cross-dataset duplicates, obtain human sign-off on class mapping, and generate leak-free harmonized splits.
-- [ ] **Milestone 3 (Phase 2):** Reproducible Google Colab baseline YOLO object detection notebook + model artifact registry export.
-- [ ] **Milestone 4 (Phase 3):** Held-out error analysis, domain-shift evaluation on Bangladesh scenes, and controlled iteration (plus separate water-segmentation verification study).
-- [ ] **Milestone 5 (Phase 4 & 5):** Local CPU/ONNX inference service, FastAPI + responsive geolocated web monitoring interface, and final academic documentation.
+- [x] **Milestone 1:** Repository foundation, dataset provenance & schema specification, and core dataset audit CLI.
+- [x] **Milestone 2 (Workflow Implemented; Pending Colab Execution on Full Drive ZIPs):** Non-destructive archive inspector, Zip-Slip-safe nested extraction, VisText multimodal CSV linkage analyzer, visual EDA plots, `notebooks/01_eda_and_audit.ipynb`, and combined report generator.
+- [ ] **Milestone 3:** Execute `01_eda_and_audit.ipynb` in Colab on full Drive archives, manually sign off on `PROPOSED — REQUIRES MANUAL REVIEW` class mappings, build leakage-resistant cluster-aware splits, and train baseline YOLO detector.
+- [ ] **Milestone 4:** Held-out error analysis, Bangladesh domain-shift evaluation, and separate water-segmentation verification study.
+- [ ] **Milestone 5:** Local CPU/ONNX inference service, FastAPI + responsive geolocated web monitoring interface, and final academic report.
