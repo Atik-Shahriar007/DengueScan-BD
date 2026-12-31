@@ -29,10 +29,28 @@ pipelines:
     expected_yolo_geometry: "polygon"
     merge_into_object_detection: false
 
+google_drive_storage:
+  shared_folder_url: "https://drive.google.com/drive/folders/1TOMKBYftiW3AvCKMm5umQgrSTUFpUdBT?usp=sharing"
+  default_colab_project_root: "/content/drive/MyDrive/DengueScan-BD"
+  raw_archives_subdir: "raw"
+  extracted_working_subdir: "processed"
+  reports_subdir: "reports/dataset_audit"
+  expected_raw_archives:
+    dengue_breeding_site: "DengueBreedingSite.v1i.yolov8.zip"
+    mosquito_breeding_habitats_v3: "Mosquito Breeding Habitats vol. 3.v2i.yolov8.zip"
+    vistext_mosquito_v3: "VisText-Mosquito A Multimodal Dataset for Mosquito.zip"
+  vistext_expected_internal_files:
+    detection_zip: "Breeding Place Detection.zip"
+    segmentation_zip: "Water Surface Segmentation.zip"
+    multimodal_csv: "image_discription.csv"
+
 sources:
   vistext_mosquito_det:
     display_name: "VisText-Mosquito / MED-SAM (Breeding Place Detection)"
     dataset_family: "vistext_mosquito_med_sam"
+    report_slug: "vistext_mosquito_v3"
+    outer_archive_filename: "VisText-Mosquito A Multimodal Dataset for Mosquito.zip"
+    nested_archive_filename: "Breeding Place Detection.zip"
     aliases:
       - "VisText-Mosquito"
       - "MED-SAM"
@@ -57,6 +75,9 @@ sources:
   vistext_mosquito_water_seg:
     display_name: "VisText-Mosquito / MED-SAM (Water Surface Segmentation)"
     dataset_family: "vistext_mosquito_med_sam"
+    report_slug: "vistext_mosquito_v3"
+    outer_archive_filename: "VisText-Mosquito A Multimodal Dataset for Mosquito.zip"
+    nested_archive_filename: "Water Surface Segmentation.zip"
     aliases:
       - "VisText-Mosquito Water Surface Segmentation"
       - "MED-SAM Water Surface Segmentation"
@@ -78,15 +99,17 @@ sources:
   dengue_breeding_site_rf:
     display_name: "DengueBreedingSite (Roboflow)"
     dataset_family: "dengue_breeding_site"
+    report_slug: "dengue_breeding_site"
+    archive_filename: "DengueBreedingSite.v1i.yolov8.zip"
     aliases:
       - "DengueBreedingSite"
     identity_note: "Exact Roboflow workspace URL, export version, license, and class definitions must be extracted from local README.roboflow.txt and data.yaml during audit."
     pipeline_role: "object_detection"
     raw_subdir: "dengue_breeding_site_rf"
-    provider: "Roboflow"
+    provider: "Roboflow Universe"
     url: "PENDING_LOCAL_AUDIT"
     doi: null
-    export_version: "PENDING_LOCAL_AUDIT"
+    export_version: "v1i.yolov8 (verify details inside archive)"
     license: "PENDING_LOCAL_AUDIT"
     country_context: "PENDING_LOCAL_AUDIT"
     expected_format: "auto"
@@ -96,15 +119,17 @@ sources:
   mosquito_breeding_habitats_v3_rf:
     display_name: "Mosquito Breeding Habitats Vol. 3 (Roboflow)"
     dataset_family: "mosquito_breeding_habitats_v3"
+    report_slug: "mosquito_breeding_habitats_v3"
+    archive_filename: "Mosquito Breeding Habitats vol. 3.v2i.yolov8.zip"
     aliases:
       - "Mosquito Breeding Habitats vol. 3"
-    identity_note: "Roboflow Universe dataset by Fumigation Robot. Exact exported version (v1 vs v2) and pre-applied Roboflow augmentations must be verified locally."
+    identity_note: "Roboflow Universe dataset by Fumigation Robot. Exported archive filename indicates v2i.yolov8; exact pre-applied Roboflow preprocessing/augmentations must be verified from README.roboflow.txt."
     pipeline_role: "object_detection"
     raw_subdir: "mosquito_breeding_habitats_v3_rf"
     provider: "Roboflow Universe"
     url: "https://universe.roboflow.com/fumigation-robot/mosquito-breeding-habitats-vol.-3"
     doi: null
-    export_version: "PENDING_LOCAL_AUDIT"
+    export_version: "v2i.yolov8 (verify details inside archive)"
     license: "CC BY 4.0"
     country_context: "PENDING_LOCAL_AUDIT"
     expected_format: "auto"

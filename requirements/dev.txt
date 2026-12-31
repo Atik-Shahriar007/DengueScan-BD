@@ -1,4 +1,7 @@
-# Local development, testing, and linting dependencies
--r base.txt
+# Local development, testing, notebook verification, and linting dependencies
+-r eda.txt
 pytest>=8.0.0,<10.0.0
 ruff>=0.4.0,<1.0.0
+nbformat>=5.10.0,<6.0.0
+nbclient>=0.10.0,<1.0.0
+ipykernel>=6.29.0,<7.0.0
