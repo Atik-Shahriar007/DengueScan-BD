@@ -1,0 +1,192 @@
+# =============================================================================
+# DengueScan-BD — Milestone 3 Candidate Canonical Harmonization Config (v1)
+# =============================================================================
+# Status: CANDIDATE_CANONICAL_V1 (Approved for Milestone 3 harmonization &
+# leakage-resistant scene splitting; no model training in Milestone 3).
+#
+# Core Governance Guarantees:
+# 1. All raw archives and original source annotations remain 100% untouched.
+# 2. Every retained, excluded, quarantined, and unselected-sibling record is
+#    logged with full provenance (source_id, original_split, original_class_id,
+#    original_class_name, sha256, and decision reason).
+# 3. VisText-Mosquito water-surface segmentation remains strictly isolated in
+#    its separate segmentation pipeline, with shared scenes split-locked.
+# =============================================================================
+
+harmonization_version: "1.0.0"
+dataset_release_id: "detection_v1"
+water_segmentation_release_id: "water_seg_v1"
+taxonomy_status: "CANDIDATE_CANONICAL_V1"
+
+verified_source_licenses:
+  dengue_breeding_site_rf:
+    license: "CC BY 4.0"
+    verified_from:
+      - "data.yaml (roboflow.license)"
+      - "README.roboflow.txt"
+    url: "https://universe.roboflow.com/denguebreedingsite/denguebreedingsite/dataset/1"
+  mosquito_breeding_habitats_v3_rf:
+    license: "CC BY 4.0"
+    verified_from:
+      - "data.yaml (roboflow.license)"
+      - "README.roboflow.txt"
+    url: "https://universe.roboflow.com/fumigation-robot/mosquito-breeding-habitats-vol.-3/dataset/2"
+  vistext_mosquito_det:
+    license: "CC BY 4.0"
+    verified_from:
+      - "Mendeley Data V3 DOI 10.17632/rtsfh7jh7p.3"
+      - "data.yaml & README.roboflow.txt"
+    url: "https://data.mendeley.com/datasets/rtsfh7jh7p"
+  vistext_mosquito_water_seg:
+    license: "CC BY 4.0"
+    verified_from:
+      - "Mendeley Data V3 DOI 10.17632/rtsfh7jh7p.3"
+      - "data.yaml & README.roboflow.txt"
+    url: "https://data.mendeley.com/datasets/rtsfh7jh7p"
+
+candidate_canonical_classes:
+  0:
+    name: "tire"
+    description: "Discarded vehicle tires capable of retaining stagnant rainwater."
+  1:
+    name: "bottle"
+    description: "Discarded plastic or glass bottles in outdoor environments."
+  2:
+    name: "plant_container"
+    description: "Outdoor flowerpots, vases, planter troughs, and rigid plant tubs/buckets."
+  3:
+    name: "coconut_shell"
+    description: "Discarded coconut exocarps/shells capable of holding water."
+  4:
+    name: "drain_inlet"
+    description: "Open storm-drain inlets, roadside catch basins, and uncovered drain openings."
+  5:
+    name: "stagnant_puddle"
+    description: "Standing ground-level puddles and surface water accumulations."
+  6:
+    name: "water_holding_waste"
+    description: "Small discarded water-holding cups, bowls, wrappers, and open litter receptacles."
+
+source_class_mappings:
+  dengue_breeding_site_rf:
+    "aegypti":
+      action: "exclude"
+      reason: "non_habitat_adult_mosquito_lab_specimen"
+    "emptybottle":
+      action: "map"
+      target_class: "bottle"
+      target_id: 1
+      apply_studio_clipart_quarantine: true
+    "flowerpot":
+      action: "map"
+      target_class: "plant_container"
+      target_id: 2
+      apply_studio_clipart_quarantine: true
+    "tire":
+      action: "map"
+      target_class: "tire"
+      target_id: 0
+      apply_studio_clipart_quarantine: false
+    "watersite":
+      action: "map"
+      target_class: "stagnant_puddle"
+      target_id: 5
+      apply_studio_clipart_quarantine: false
+
+  mosquito_breeding_habitats_v3_rf:
+    "bush":
+      action: "exclude"
+      reason: "non_aquatic_adult_resting_vegetation"
+    "potted_plants":
+      action: "map"
+      target_class: "plant_container"
+      target_id: 2
+      apply_studio_clipart_quarantine: false
+    "probable-stagnant-water-waist":
+      action: "map"
+      target_class: "water_holding_waste"
+      target_id: 6
+      apply_mbh_waste_subfilter: true
+    "puddle":
+      action: "map"
+      target_class: "stagnant_puddle"
+      target_id: 5
+      apply_studio_clipart_quarantine: false
+    "water_features":
+      action: "exclude"
+      reason: "out_of_domain_large_landscape_pond_or_fountain"
+
+  vistext_mosquito_det:
+    "Bottle":
+      action: "map"
+      target_class: "bottle"
+      target_id: 1
+    "Coconut-Exocarp":
+      action: "map"
+      target_class: "coconut_shell"
+      target_id: 3
+    "Drain-Inlet":
+      action: "map"
+      target_class: "drain_inlet"
+      target_id: 4
+    "Tire":
+      action: "map"
+      target_class: "tire"
+      target_id: 0
+    "Vase":
+      action: "map"
+      target_class: "plant_container"
+      target_id: 2
+
+quarantine_filters:
+  mbh_waste_stem_prefixes:
+    collision_bottle:
+      prefixes: ["garrafa"]
+      reason: "mbh_waste_semantic_collision_bottle_garrafa"
+    collision_tire:
+      prefixes: ["pneu"]
+      reason: "mbh_waste_semantic_collision_tire_pneus"
+    synthetic_ai_inpaint:
+      prefixes: ["firefly"]
+      reason: "mbh_waste_synthetic_ai_inpainted_firefly"
+    large_water_tank_deferred:
+      prefixes: ["caixaaberta", "caixadagua"]
+      reason: "mbh_waste_large_household_water_tank_deferred_class"
+
+  dbs_studio_clipart_detector:
+    enabled: true
+    target_classes: ["emptybottle", "flowerpot"]
+    evaluate_at_roboflow_stem_level: true
+    min_smooth_margins_count: 3
+    margin_flat_gradient_threshold: 0.48
+    margin_white_neutral_threshold: 0.45
+    vector_global_flat_pixel_threshold: 0.46
+
+polygon_validation_gates:
+  gate_1_vertex_cardinality:
+    min_distinct_vertices: 3
+  gate_2_normalized_bounds:
+    coord_tolerance_epsilon: 0.0001
+  gate_3_non_self_intersecting:
+    enforce_simple_polygon: true
+  gate_4_minimum_scale:
+    min_polygon_area: 0.00001
+    min_bbox_dimension: 0.0001
+  gate_5_bbox_fill_tightness:
+    min_fill_ratio: 0.20
+  gate_6_intra_image_non_duplication:
+    max_same_class_iou: 0.85
+
+scene_clustering_and_splitting:
+  canonical_1x_only_in_all_splits: true
+  include_pre_baked_roboflow_siblings: false
+  merge_max_axis_hamming: 4
+  merge_max_total_128_hamming: 6
+  complete_linkage_max_diameter: 8
+  borderline_review_max_128: 8
+  lock_vistext_water_segmentation_splits: true
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  random_seed: 2026

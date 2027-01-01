@@ -183,6 +183,8 @@ validation_rules:
 
 unified_taxonomy:
   status: "UNFINALIZED_PENDING_AUDIT"
+  candidate_harmonization_status: "CANDIDATE_CANONICAL_V1"
+  approved_harmonization_config: "configs/harmonization_v1.yaml"
   allow_automatic_name_merging: false
   human_approval_required: true
   canonical_classes: []

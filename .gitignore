@@ -107,6 +107,8 @@ reports/audit/*
 !reports/audit/.gitkeep
 reports/dataset_audit/*
 !reports/dataset_audit/.gitkeep
+reports/harmonization/*
+!reports/harmonization/.gitkeep
 outputs/
 tmp/
 scratch/
