@@ -26,6 +26,11 @@ from denguescan.data.auditor import (
     audit_from_schema,
     summarize_numeric,
 )
+from denguescan.data.harmonizer import (
+    ensure_extracted_sources,
+    harmonize_and_split_datasets,
+    render_harmonization_markdown,
+)
 from denguescan.data.models import (
     AnnotationRecord,
     ClassDistributionEntry,
@@ -36,10 +41,32 @@ from denguescan.data.models import (
     MultiDatasetAuditReport,
     ValidationIssue,
 )
+from denguescan.data.polygon_converter import (
+    POLYGON_GATE_NAMES,
+    PolygonConversionRecord,
+    PolygonGateConfig,
+    compute_bbox_iou,
+    validate_and_convert_polygon,
+)
+from denguescan.data.quality_filters import (
+    StudioClipartScore,
+    StudioFilterConfig,
+    check_mbh_waste_stem_quarantine,
+    evaluate_studio_or_clipart_image,
+)
 from denguescan.data.reporting import (
     render_markdown_report,
     write_json_report,
     write_markdown_report,
+)
+from denguescan.data.scene_clustering import (
+    CandidateSceneImage,
+    SceneCluster,
+    assign_stratified_scene_splits,
+    build_bounded_scene_clusters,
+    choose_canonical_1x_image,
+    compute_dual_dhash_128,
+    verify_zero_split_leakage,
 )
 from denguescan.data.vistext_csv import (
     CsvSubsetMatchSummary,
@@ -50,9 +77,11 @@ from denguescan.data.vistext_csv import (
 
 __all__ = [
     "EXPECTED_RAW_ARCHIVES",
+    "POLYGON_GATE_NAMES",
     "PROPOSED_STATUS",
     "AnnotationRecord",
     "ArchiveInspectionResult",
+    "CandidateSceneImage",
     "ClassDistributionEntry",
     "CsvSubsetMatchSummary",
     "DatasetAuditReport",
@@ -61,25 +90,42 @@ __all__ = [
     "ExtractionResult",
     "ImageRecord",
     "MultiDatasetAuditReport",
+    "PolygonConversionRecord",
+    "PolygonGateConfig",
     "RawDirectoryVerification",
+    "SceneCluster",
+    "StudioClipartScore",
+    "StudioFilterConfig",
     "UnsafeArchivePathError",
     "ValidationIssue",
     "VisTextBundleExtractionResult",
     "VisTextCsvAuditResult",
+    "assign_stratified_scene_splits",
     "audit_dataset",
     "audit_dataset_with_records",
     "audit_from_schema",
+    "build_bounded_scene_clusters",
+    "check_mbh_waste_stem_quarantine",
+    "choose_canonical_1x_image",
+    "compute_bbox_iou",
+    "compute_dual_dhash_128",
+    "ensure_extracted_sources",
+    "evaluate_studio_or_clipart_image",
     "extract_vistext_bundle",
+    "harmonize_and_split_datasets",
     "inspect_vistext_csv",
     "inspect_zip_archive",
     "normalize_roboflow_stem",
+    "render_harmonization_markdown",
     "render_markdown_report",
     "render_preliminary_class_comparison_markdown",
     "render_vistext_csv_markdown",
     "resolve_extracted_dataset_root",
     "safe_extract_zip",
     "summarize_numeric",
+    "validate_and_convert_polygon",
     "verify_expected_raw_archives",
+    "verify_zero_split_leakage",
     "write_json_report",
     "write_markdown_report",
     "write_milestone2_report_suite",

@@ -57,6 +57,7 @@ dev = [
 
 [project.scripts]
 denguescan-audit = "denguescan.data.cli:main"
+denguescan-harmonize = "denguescan.data.harmonize_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
