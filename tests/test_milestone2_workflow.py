@@ -328,6 +328,15 @@ def test_full_notebook_execution_on_synthetic_three_archive_fixture(
 
     nb = nbformat.read(nb_path, as_version=4)
     nb_copy = copy.deepcopy(nb)
+    nb_copy.cells = [
+        cell
+        for cell in nb_copy.cells
+        if not (
+            cell.cell_type == "code"
+            and "from google.colab import drive" in cell.source
+            and "IN_COLAB" not in cell.source
+        )
+    ]
     client = NotebookClient(
         nb_copy,
         timeout=180,
