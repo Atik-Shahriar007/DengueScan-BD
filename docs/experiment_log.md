@@ -6,10 +6,10 @@ Record every dataset audit run, split generation run, and model training/evaluat
 
 ## 1. Dataset Audit & EDA Run Log (Phase 1 / Milestone 2)
 
-| Audit Run ID | Date (UTC) | Notebook / CLI | Execution Mode | Data Source | Status & Notes |
+| Audit Run ID | Date (UTC) | Notebook / CLI | Execution Mode | Data Source & Archive SHA-256 Prefixes | Status & Key Empirical Findings |
 |---|---|---|---|---|---|
-| `AUDIT-001-SYNTH` | `2026-12-31` | `notebooks/01_eda_and_audit.ipynb` (`pytest` + `nbclient`) | Automated synthetic 3-archive verification | Synthetic fixtures matching exact 3 Drive ZIP structures (incl. nested VisText ZIPs + `image_discription.csv`) | **Passed (13/13 tests).** Verified non-destructive archive inspection, Zip-Slip protection, polygon vs. bbox separation, duplicate leakage clustering, and Section 8 report generation. *Contains synthetic test data only — not real dataset statistics.* |
-| `AUDIT-002-COLAB` | *Pending user Colab run* | `notebooks/01_eda_and_audit.ipynb` | Google Colab + mounted Google Drive | `/content/drive/MyDrive/DengueScan-BD/raw/` (3 uploaded archives) | **Pending execution.** Record actual archive SHA-256 digests, image/class counts, duplicate clusters, and `combined_summary.md` findings here after running in Colab. |
+| `AUDIT-001-SYNTH` | `2026-12-31` | `notebooks/01_eda_and_audit.ipynb` (`pytest` + `nbclient`) | Automated synthetic 3-archive verification | Synthetic fixtures matching exact 3 Drive ZIP structures | **Passed (13/13 tests).** Verified non-destructive archive inspection, Zip-Slip protection, polygon vs. bbox separation, duplicate leakage clustering, and Section 8 report generation. |
+| `AUDIT-002-COLAB` | `2027-01-01T08:25:00Z` | `notebooks/01_eda_and_audit.ipynb` | Google Colab + mounted Google Drive | `/content/drive/MyDrive/DengueScan-BD/raw/`<br>DBS: `a6cb940b10b9...`<br>MBH: `88333b4a475a...`<br>VT: `732bdf83c416...` | **Completed on real archives (`9,457` total images, `0` corrupt).** Verified `CC BY 4.0` across all 3 archives; uncovered non-habitat classes (`aegypti` insect lab photos, `water_features` landscape ponds, `bush` foliage), `273` mixed Roboflow polygon lines in detection exports (`112` MBH + `161` VisText), pre-baked `train` augmentations in DBS & VisText, `85` zero-Hamming cross-dataset duplicates between DBS (`640x640`) and MBH (`416x416`), and `73` shared clusters between VisText Detection and Water Segmentation. |
 
 ---
 
@@ -27,7 +27,7 @@ Every future training experiment must document:
 
 | Exp ID | Date (UTC) | Pipeline | Model | Dataset Version | ImgSz | Seed | Val mAP@50 | Val mAP@50-95 | Test mAP@50 | Test mAP@50-95 | Git SHA | Notes |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| *EXP-001* | *Deferred to Phase 2* | *`object_detection`* | *TBD after taxonomy sign-off* | *`detection_v1`* | *640* | *42* | *—* | *—* | *—* | *—* | *—* | *No model training performed in Milestones 1–2* |
+| *EXP-001* | *Awaiting Milestone 3 approval* | *`object_detection`* | *TBD* | *`detection_v1`* | *640* | *42* | *—* | *—* | *—* | *—* | *—* | *No model training performed in Milestones 1–2* |
 
 ---
 

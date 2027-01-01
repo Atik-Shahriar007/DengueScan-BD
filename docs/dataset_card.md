@@ -1,14 +1,14 @@
 # Dataset Card — DengueScan-BD
 
-> **Status:** `MILESTONE 2 AUDIT WORKFLOW IMPLEMENTED — AWAITING COLAB EXECUTION ON GOOGLE DRIVE ARCHIVES`
-> Observed dataset counts below remain `PENDING_COLAB_EXECUTION` until [`notebooks/01_eda_and_audit.ipynb`](../notebooks/01_eda_and_audit.ipynb) is executed on the mounted Google Drive raw archives and `reports/dataset_audit/combined_summary.md` is generated. No placeholder counts may be invented.
+> **Status:** `MILESTONE 2 EMPIRICAL AUDIT COMPLETED — TAXONOMY & SPLIT PLAN AWAITING MILESTONE 3 APPROVAL`
+> Raw archive audit metrics below were measured directly on the uploaded Google Drive archives (`AUDIT-002-COLAB`, `2027-01-01T08:25:00Z`). No harmonized dataset or final splits have been generated yet (`configs/dataset_schema.yaml` preserves `unified_taxonomy.status: UNFINALIZED_PENDING_AUDIT`). See [`docs/milestone3_decision_plan.md`](milestone3_decision_plan.md) for the revised pre-Milestone-3 decision specification.
 
 ---
 
 ## 1. Dataset Summary
 
 - **Project:** DengueScan-BD
-- **Curated Dataset Version:** `v0.2.0-pre-harmonization` (raw multi-source audit stage; no merged splits generated yet)
+- **Curated Dataset Version:** `v0.2.1-audited-raw` (pre-harmonization; all raw data preserved untouched)
 - **Primary Task (`object_detection`):** Multi-class 2D bounding-box detection of **potential mosquito breeding habitats**, **suspected breeding-site objects**, and **visual habitat indicators**.
 - **Secondary Separated Task (`water_segmentation`):** Polygon segmentation of visible water surfaces within candidate containers (`vistext_mosquito_water_seg`, maintained in an isolated pipeline).
 - **Target Deployment Context:** Urban, peri-urban, and rural environmental inspection imagery in Bangladesh.
@@ -29,43 +29,35 @@
 
 ## 3. Constituent Raw Archives (`DengueScan-BD/raw/` on Google Drive)
 
-| Source ID | Raw Archive (`Google Drive/DengueScan-BD/raw/`) | Internal Subset | Pipeline Role | License | Colab Audit Status |
+| Source ID | Raw Archive (`Google Drive/DengueScan-BD/raw/`) | Archive SHA-256 Prefix | Pipeline Role | Verified License | Audit Status |
 |---|---|---|---|---|---|
-| `dengue_breeding_site_rf` | `DengueBreedingSite.v1i.yolov8.zip` | Root YOLOv8 export | `object_detection` | `PENDING_COLAB_EXECUTION` | Pending Colab run |
-| `mosquito_breeding_habitats_v3_rf` | `Mosquito Breeding Habitats vol. 3.v2i.yolov8.zip` | Root YOLOv8 export | `object_detection` | CC BY 4.0 (verify in README) | Pending Colab run |
-| `vistext_mosquito_det` | `VisText-Mosquito A Multimodal Dataset for Mosquito.zip` | `Breeding Place Detection.zip` | `object_detection` | CC BY 4.0 (`10.17632/rtsfh7jh7p.3`) | Pending Colab run |
-| `vistext_mosquito_water_seg` | `VisText-Mosquito A Multimodal Dataset for Mosquito.zip` | `Water Surface Segmentation.zip` | `water_segmentation` | CC BY 4.0 (`10.17632/rtsfh7jh7p.3`) | Pending Colab run |
+| `dengue_breeding_site_rf` | `DengueBreedingSite.v1i.yolov8.zip` | `a6cb940b10b909b5` | `object_detection` | CC BY 4.0 | Audited (`2027-01-01`) |
+| `mosquito_breeding_habitats_v3_rf` | `Mosquito Breeding Habitats vol. 3.v2i.yolov8.zip` | `88333b4a475a7048` | `object_detection` | CC BY 4.0 | Audited (`2027-01-01`) |
+| `vistext_mosquito_det` | `VisText-Mosquito A Multimodal Dataset for Mosquito.zip` (`Breeding Place Detection.zip`) | `732bdf83c4161df4` | `object_detection` | CC BY 4.0 (`10.17632/rtsfh7jh7p.3`) | Audited (`2027-01-01`) |
+| `vistext_mosquito_water_seg` | `VisText-Mosquito A Multimodal Dataset for Mosquito.zip` (`Water Surface Segmentation.zip`) | `732bdf83c4161df4` | `water_segmentation` | CC BY 4.0 (`10.17632/rtsfh7jh7p.3`) | Audited (`2027-01-01`) |
 
-*(Auxiliary multimodal file `image_discription.csv` inside `VisText-Mosquito A Multimodal Dataset for Mosquito.zip` is audited separately via `inspect_vistext_csv()` and excluded from YOLO detection labels.)*
+*(Auxiliary multimodal file `image_discription.csv` inside `VisText-Mosquito A Multimodal Dataset for Mosquito.zip` contains `3,762` rows with `0` missing values and is maintained separately from YOLO detection labels.)*
 
 ---
 
-## 4. Observed Audit Summary Table (Populate Strictly From `reports/dataset_audit/combined_summary.md`)
+## 4. Observed Raw Audit Summary Table
 
-| Source ID | Total Images | Readable Images | Corrupt Images | Declared Classes | Valid Annotations | Invalid Annotations | Exact Dup Clusters | Near-Dup (`dHash`) Clusters |
+| Source ID | Total Images | Readable Images | Corrupt Images | Declared Classes | Valid 5-Token BBoxes / Polygons | Mixed / Invalid Lines | Exact Dup Clusters | Near-Dup (`dHash<=4`) Clusters |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `dengue_breeding_site_rf` | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* |
-| `mosquito_breeding_habitats_v3_rf` | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* |
-| `vistext_mosquito_det` | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* |
-| `vistext_mosquito_water_seg` | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* | *Pending Colab* |
+| `dengue_breeding_site_rf` | 3,507 | 3,507 | 0 | 5 | 5,541 bboxes | 0 | 22 (`44` imgs) | 89 (`1,424` imgs; `9` cross-split) |
+| `mosquito_breeding_habitats_v3_rf` | 1,194 | 1,194 | 0 | 5 | 2,026 bboxes | 112 polygon lines (`102` files) | 4 (`8` imgs; `1` cross-split) | 28 (`107` imgs; `10` cross-split) |
+| `vistext_mosquito_det` | 4,425 | 4,425 | 0 | 5 | 9,119 bboxes | 161 polygon lines (`46` files) | 52 (`104` imgs) | 1,282 (`3,856` imgs; `14` cross-split) |
+| `vistext_mosquito_water_seg` | 331 | 331 | 0 | 2 | 607 polygons | 0 | 4 (`8` imgs) | 92 (`216` imgs; `3` cross-split) |
 
 ---
 
 ## 5. Class Harmonization Governance (`UNFINALIZED_PENDING_AUDIT`)
 
-- **Taxonomy Lock:** `configs/dataset_schema.yaml` enforces `unified_taxonomy.status: UNFINALIZED_PENDING_AUDIT` and `allow_automatic_name_merging: false`.
-- **Manual Review Requirement:** Section 8 of `notebooks/01_eda_and_audit.ipynb` generates a preliminary cross-dataset class comparison table in `combined_summary.md` where every candidate entry is marked **`PROPOSED — REQUIRES MANUAL REVIEW`**.
-- **Unresolved Semantic Questions Requiring Visual Review:**
-  1. How are bounding boxes defined in `DengueBreedingSite.v1i.yolov8.zip` (discrete objects vs. broad scene/water regions)?
-  2. In `Mosquito Breeding Habitats vol. 3.v2i.yolov8.zip`, should non-container vegetation (`bush`) be excluded from a container/surface-water habitat detector, and how do `potted_plants`, `probable-stagnant-water-waist`, `puddle`, and `water_features` compare visually to Bangladesh urban/peri-urban scenes?
-  3. Are any Roboflow pre-baked augmentations present in `train` splits that would cause data leakage if re-split naively at the image level?
+- **Taxonomy Lock:** `configs/dataset_schema.yaml` enforces `unified_taxonomy.status: UNFINALIZED_PENDING_AUDIT` and `allow_automatic_name_merging: false` until formal sign-off on [`docs/milestone3_decision_plan.md`](milestone3_decision_plan.md).
+- **Preservation Guarantee:** Raw archives and original labels remain untouched; excluded non-habitat classes (`aegypti`, `bush`, `water_features`) and any excluded/malformed annotations will be recorded in the provenance manifest without deleting source data.
 
 ---
 
-## 6. Leakage-Resistant Splitting Prerequisites (Deferred to Milestone 3)
+## 6. Leakage-Resistant Splitting Governance (Scheduled for Milestone 3)
 
-Final `train` / `val` / `test` splits are **intentionally not generated in Milestone 2**. Before splitting in Milestone 3:
-1. Build connected components across all exact (`SHA-256`) and perceptual (`dHash`) duplicate pairs within and across datasets.
-2. Assign entire near-duplicate clusters to the same partition (restricting `val` and `test` to clean, unaugmented representative images).
-3. Enforce split alignment for any scene shared between `vistext_mosquito_det` and `vistext_mosquito_water_seg`.
-4. Preserve `source_id`, `original_split`, `original_class_id`, and `original_class_name` in all intermediate manifests for source-stratified evaluation (Bangladesh vs. non-Bangladesh domain shift).
+Original Roboflow `train` / `valid` / `test` splits exhibit both within-dataset augmentation leakage and `85+` zero-Hamming cross-dataset duplicates between `dengue_breeding_site_rf` (`640x640`) and `mosquito_breeding_habitats_v3_rf` (`416x416`). Final splits will be rebuilt at the **verified scene-cluster level** after approval of [`docs/milestone3_decision_plan.md`](milestone3_decision_plan.md).
