@@ -397,6 +397,9 @@ def build_bounded_scene_clusters(
             del cluster_evidence[absorbed]
         else:
             rejected_chain_pairs.append((d128_ij, dh_ij, dv_ij, u_i, u_j))
+
+    for _, _, _, u_i, u_j in rejected_chain_pairs:
+        if unit_cluster[u_i] != unit_cluster[u_j]:
             train_only_units[u_i] = "rejected_transitive_chain_locked_to_train"
             train_only_units[u_j] = "rejected_transitive_chain_locked_to_train"
 
@@ -410,6 +413,9 @@ def build_bounded_scene_clusters(
     wseg_by_stem: dict[str, list[CandidateSceneImage]] = defaultdict(list)
     for ws in wseg_list:
         wseg_by_stem[ws.rf_stem].append(ws)
+    wseg_canonical_list = [
+        choose_canonical_1x_image(members) for _, members in sorted(wseg_by_stem.items())
+    ]
 
     # Materialize SceneCluster objects and UnselectedSiblingRecords
     clusters: list[SceneCluster] = []
@@ -466,12 +472,12 @@ def build_bounded_scene_clusters(
                 )
             )
 
-        # Check water-segmentation stem or perceptual linkage
+        # Check water-segmentation stem or canonical 1x perceptual linkage
         linked_wseg: set[str] = set()
         for member in all_members:
             if member.source_id == "vistext_mosquito_det" and member.rf_stem in wseg_by_stem:
                 linked_wseg.add(member.rf_stem)
-        for ws in wseg_list:
+        for ws in wseg_canonical_list:
             dh_w = hamming_64(canonical.dhash_h, ws.dhash_h)
             dv_w = hamming_64(canonical.dhash_v, ws.dhash_v)
             if (
@@ -509,10 +515,25 @@ def build_bounded_scene_clusters(
             )
         )
 
+    # If multiple distinct detection clusters link to the same water-segmentation stem,
+    # lock all bridged detection clusters to train so cross-pipeline split lock is exact.
+    wseg_to_clusters: dict[str, list[SceneCluster]] = defaultdict(list)
+    for sc in clusters:
+        for wst in sc.linked_water_seg_stems:
+            wseg_to_clusters[wst].append(sc)
+    for wst, linked_scs in wseg_to_clusters.items():
+        if len(linked_scs) > 1:
+            for sc in linked_scs:
+                sc.train_only_constraint = True
+                if sc.train_only_reason is None:
+                    sc.train_only_reason = f"shared_water_seg_bridge_locked_to_train:{wst}"
+
     # Materialize AmbiguousScenePairRecords
     ambiguous_records: list[AmbiguousScenePairRecord] = []
     pair_counter = 1
     for d128_ij, dh_ij, dv_ij, u_i, u_j in rejected_chain_pairs:
+        if unit_to_scene_id[u_i] == unit_to_scene_id[u_j]:
+            continue
         rep_a, rep_b = units[u_i]["rep"], units[u_j]["rep"]
         ambiguous_records.append(
             AmbiguousScenePairRecord(

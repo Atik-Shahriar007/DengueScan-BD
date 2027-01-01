@@ -248,6 +248,8 @@ def finalize_water_segmentation_splits(
     per_class_polys: Counter[str] = Counter()
 
     if materialize_files and output_water_seg_dir is not None:
+        for sub in ("images", "labels"):
+            shutil.rmtree(output_water_seg_dir / sub, ignore_errors=True)
         for sp in ("train", "val", "test"):
             (output_water_seg_dir / "images" / sp).mkdir(parents=True, exist_ok=True)
             (output_water_seg_dir / "labels" / sp).mkdir(parents=True, exist_ok=True)
@@ -907,6 +909,8 @@ def harmonize_and_split_datasets(
 
     # Materialize harmonized 1x canonical detection_v1 YOLO dataset and manifests
     if materialize_images:
+        for sub in ("images", "labels"):
+            shutil.rmtree(out_root / sub, ignore_errors=True)
         for sp in ("train", "val", "test"):
             (out_root / "images" / sp).mkdir(parents=True, exist_ok=True)
             (out_root / "labels" / sp).mkdir(parents=True, exist_ok=True)
