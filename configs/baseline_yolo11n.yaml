@@ -1,0 +1,98 @@
+# =============================================================================
+# DengueScan-BD — Milestone 4 Baseline Object Detection Configuration (YOLO11n)
+# =============================================================================
+# All training, staging, checkpointing, and evaluation parameters live here so
+# notebooks and scripts never hardcode hyperparameters.
+#
+# Scientific scope: Detects candidate potential mosquito breeding habitat
+# objects. Detections do NOT confirm mosquito larvae presence, Aedes aegypti
+# species identity, active dengue transmission, or dengue outbreak risk.
+
+schema_version: "1.0.0"
+
+experiment:
+  prefix: "baseline_yolo11n"
+  description: >
+    Transfer-learning baseline using COCO-pretrained YOLO11n on the validated
+    7-class canonical 1x detection_v1 dataset (online augmentations only).
+  notes: "Validation split used for checkpoint selection; test split used once for final evaluation."
+
+model:
+  architecture: "yolo11n"
+  pretrained_weights: "yolo11n.pt"
+  pretrained: true
+  task: "detect"
+
+dataset:
+  release_id: "detection_v1"
+  taxonomy_status: "CANDIDATE_CANONICAL_V1"
+  expected_nc: 7
+  expected_classes:
+    0: "tire"
+    1: "bottle"
+    2: "plant_container"
+    3: "coconut_shell"
+    4: "drain_inlet"
+    5: "stagnant_puddle"
+    6: "water_holding_waste"
+  expected_splits:
+    train: 2507
+    val: 486
+    test: 489
+  expected_total_images: 3482
+  expected_total_annotations: 6821
+  expected_class_annotations:
+    tire: 1324
+    bottle: 624
+    plant_container: 1611
+    coconut_shell: 923
+    drain_inlet: 578
+    stagnant_puddle: 1577
+    water_holding_waste: 184
+  expected_manifests_count: 8
+
+paths:
+  colab_drive_root: "/content/drive/MyDrive/DengueScan-BD"
+  drive_dataset_relpath: "processed/detection_v1"
+  drive_experiments_relpath: "experiments"
+  colab_local_runtime_root: "/content/denguescan_runtime"
+  local_dataset_dir: "data/processed/detection_v1"
+  local_experiments_dir: "outputs/experiments"
+  local_reports_dir: "reports/experiments"
+
+training:
+  epochs: 100
+  batch_size: 16
+  imgsz: 640
+  seed: 42
+  deterministic: true
+  patience: 20
+  optimizer: "auto"
+  device: "auto"
+  workers: 2
+  amp: true
+  cache: false
+  save_period: 5
+  cos_lr: false
+  close_mosaic: 10
+  # Online YOLO augmentations (raw pre-baked Roboflow siblings were excluded in Milestone 3)
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 1.0
+  mixup: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+
+evaluation:
+  val_split: "val"
+  test_split: "test"
+  conf: 0.001
+  iou: 0.6
+  max_det: 300
+  plots: true
+  focus_minority_classes:
+    - "water_holding_waste"
