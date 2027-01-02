@@ -34,7 +34,7 @@ Every future training experiment must document:
 
 | Exp ID | Date (UTC) | Pipeline | Model | Dataset Version | ImgSz | Seed | Val mAP@50 | Val mAP@50-95 | Test mAP@50 | Test mAP@50-95 | Git SHA | Notes |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| *EXP-001* | *Pending Milestone 4* | *`object_detection`* | *TBD (YOLOv8/v11 baseline)* | *`detection_v1` (`1x`)* | *640* | *2026* | *—* | *—* | *—* | *—* | *—* | *No model training performed in Milestones 1–3* |
+| *EXP-001* | *Pending Colab GPU run* | *`object_detection`* | *`yolo11n` (`yolo11n.pt`)* | *`detection_v1` (`1x`)* | *640* | *42* | *—* | *—* | *—* | *—* | *TBD at Colab run* | *Pipeline implemented & locally tested (`25/25` pytest); actual GPU training not yet executed* |
 
 ---
 
