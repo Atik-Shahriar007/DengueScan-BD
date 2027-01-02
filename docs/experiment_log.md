@@ -11,13 +11,20 @@ Record every dataset audit run, split generation run, and model training/evaluat
 | `AUDIT-001-SYNTH` | `2026-12-31` | `notebooks/01_eda_and_audit.ipynb` (`pytest` + `nbclient`) | Automated synthetic 3-archive verification | Synthetic fixtures matching exact 3 Drive ZIP structures | **Passed (13/13 tests).** Verified non-destructive archive inspection, Zip-Slip protection, polygon vs. bbox separation, duplicate leakage clustering, and Section 8 report generation. |
 | `AUDIT-002-COLAB` | `2027-01-01T08:25:00Z` | `notebooks/01_eda_and_audit.ipynb` | Google Colab + mounted Google Drive | `/content/drive/MyDrive/DengueScan-BD/raw/`<br>DBS: `a6cb940b10b9...`<br>MBH: `88333b4a475a...`<br>VT: `732bdf83c416...` | **Completed on real archives (`9,457` total images, `0` corrupt).** Verified `CC BY 4.0` across all 3 archives; uncovered non-habitat classes (`aegypti` insect lab photos, `water_features` landscape ponds, `bush` foliage), `273` mixed Roboflow polygon lines in detection exports (`112` MBH + `161` VisText), pre-baked `train` augmentations in DBS & VisText, `85` zero-Hamming cross-dataset duplicates between DBS (`640x640`) and MBH (`416x416`), and `73` shared clusters between VisText Detection and Water Segmentation. |
 
+### 1.2 Harmonization & Leakage-Resistant Split Run Log (Milestone 3)
+
+| Run ID | Date (UTC) | Notebook / CLI & Config | Execution Mode | Manifest SHA-256 Prefixes (`seed=2026`) | Verified Outcome |
+|---|---|---|---|---|---|
+| `HARM-001-SYNTH` | `2027-01-01` | `denguescan-harmonize` + `notebooks/02_harmonize_and_split.ipynb` (`pytest` + `nbclient`) | Automated synthetic 3-archive verification | Deterministic per-test `tmp_path` manifests | **Passed (18/18 total tests).** Verified all 6 polygon failure/acceptance gates, MBH waste prefix quarantining, DBS 4-margin studio cutout filtering, complete-linkage diameter cap (`<=8`) rejecting transitive chains, cross-pipeline VisText split lock, and full notebook execution. |
+| `HARM-002-FULL` | `2027-01-01T16:12:04Z` | `denguescan-harmonize --config configs/harmonization_v1.yaml` | Full 3-archive local run on raw ZIPs (`a6cb940b...`, `88333b4a...`, `732bdf83...`) | `retained`: `8ef4512b44a0...`<br>`excluded`: `8fea8781868a...`<br>`quarantined`: `455715fcab90...`<br>`siblings`: `2c1dcc2a003d...`<br>`polygons`: `bfa747a47263...`<br>`clusters`: `72041aeedf76...`<br>`ambiguous`: `5e7331276ce4...`<br>`water_seg`: `1e79c4a67d1b...` | **Completed with Zero Leakage (`passed=True`).** From `9,126` raw detection images (`16,959` anns): excluded `1,587` non-habitat imgs (`2,087` anns), quarantined `462` imgs (`799` anns: `78` MBH waste collisions/AI/tanks + `384` DBS studio cutouts across `230` stems), deselected `3,595` pre-baked siblings/duplicates (`7,252` anns), validated `273/273` detection polygons across all 6 gates, and materialized **`3,482` canonical `1x` scenes (`6,821` boxes)** across `train=2,507` (`72.00%`), `val=486` (`13.96%`), `test=489` (`14.04%`), plus isolated `water_seg_v1` (`133` `1x` scenes; `85` locked to `detection_v1`). |
+
 ---
 
-## 2. Model Training & Evaluation Standards (Phase 2+ — Not Started Yet)
+## 2. Model Training & Evaluation Standards (Phase 2 / Milestone 4 — Not Started Yet)
 
 Every future training experiment must document:
 1. **Git Commit SHA** of `DengueScan-BD` used during training.
-2. **Dataset Version & Manifest SHA-256** (linking back to the audited, harmonized, leak-free split archive on Google Drive).
+2. **Dataset Version & Manifest SHA-256** (linking back to `detection_v1` / `retained_records.jsonl` `8ef4512b44a0...`).
 3. **Execution Environment** (Google Colab GPU model, Python, PyTorch, and Ultralytics versions).
 4. **Exact Hyperparameters & Random Seed** (config YAML path, `imgsz`, batch size, epochs, optimizer, augmentations, seed).
 5. **Held-Out Metrics** — never report validation-tuned numbers as final test performance; always include **per-class** and **per-source** metrics alongside aggregate `mAP@50` and `mAP@50-95`.
@@ -27,7 +34,7 @@ Every future training experiment must document:
 
 | Exp ID | Date (UTC) | Pipeline | Model | Dataset Version | ImgSz | Seed | Val mAP@50 | Val mAP@50-95 | Test mAP@50 | Test mAP@50-95 | Git SHA | Notes |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| *EXP-001* | *Awaiting Milestone 3 approval* | *`object_detection`* | *TBD* | *`detection_v1`* | *640* | *42* | *—* | *—* | *—* | *—* | *—* | *No model training performed in Milestones 1–2* |
+| *EXP-001* | *Pending Milestone 4* | *`object_detection`* | *TBD (YOLOv8/v11 baseline)* | *`detection_v1` (`1x`)* | *640* | *2026* | *—* | *—* | *—* | *—* | *—* | *No model training performed in Milestones 1–3* |
 
 ---
 
