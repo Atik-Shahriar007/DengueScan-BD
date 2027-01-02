@@ -20,7 +20,7 @@ Every raw detection image (`9,126`) and raw annotation (`16,959`) is determinist
 | `vistext_mosquito_det` | `CC BY 4.0` | 4,425 | 0 | 0 | 2,599 | **1,826** | 9,280 | 0 | 0 | 5,455 | **3,825** |
 | **TOTAL (`detection_v1`)** | **`CC BY 4.0`** | **9,126** | **1,587** | **462** | **3,595** | **3,482** | **16,959** | **2,087** | **799** | **7,252** | **6,821** |
 
-*(Note: `vistext_mosquito_det` also includes `38` intentional 0-label background images, yielding `17` canonical `1x` negative/background scene images after deduplicating `21` pre-baked background siblings.)*
+*(Note: `vistext_mosquito_det` also includes `38` raw 0-label background images, yielding **`14`** canonical `1x` empty-label background images on disk—`10` `train`, `2` `val`, `2` `test`—after deduplication and scene clustering.)*
 
 ### 1.1 Excluded Non-Habitat Classes (`1,587` raw images / `2,087` annotations)
 Recorded in `manifests/excluded_records.jsonl` (zero mixed co-occurrence with retained habitat classes):
@@ -83,7 +83,7 @@ All `273` instance-contour polygons embedded inside detection label files were e
 | `6` | `water_holding_waste` | 107 (`90`) | 46 (`20`) | 31 (`20`) | **184** | **130** | 0 |
 | — | **TOTAL (`6,821` boxes)** | **4,959** | **913** | **949** | **6,821** | **3,482*** | **87** |
 
-*\*Unique scene total (`3,482` images; multi-class images appear in multiple per-class image counts, and `17` `1x` scenes are intentional negative background images).*
+*\*Unique scene total (`3,482` images; multi-class images appear in multiple per-class image counts, and `14` `1x` scenes are intentional negative background images).*
 
 ---
 

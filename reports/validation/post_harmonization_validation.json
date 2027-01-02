@@ -1,0 +1,628 @@
+{
+  "generated_at_utc": "2027-01-02T06:49:28.387375+00:00",
+  "validation_mode": "independent_read_only_materialized_disk_check",
+  "passed_hard_gates": true,
+  "hard_error_count": 0,
+  "detection_v1": {
+    "dataset_dir": "/home/antigravity/Atik-Shahriar007/DengueScan-BD/data/processed/detection_v1",
+    "task_type": "detection",
+    "data_yaml": {
+      "path": "/home/antigravity/Atik-Shahriar007/DengueScan-BD/data/processed/detection_v1",
+      "train": "images/train",
+      "val": "images/val",
+      "test": "images/test",
+      "nc": 7,
+      "names": {
+        "0": "tire",
+        "1": "bottle",
+        "2": "plant_container",
+        "3": "coconut_shell",
+        "4": "drain_inlet",
+        "5": "stagnant_puddle",
+        "6": "water_holding_waste"
+      }
+    },
+    "per_split_summary": {
+      "train": {
+        "images": 2507,
+        "labels": 2507,
+        "matched_pairs": 2507,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "unexpected_img_files": 0,
+        "unexpected_lbl_files": 0,
+        "corrupt_images": 0,
+        "empty_label_files": 10,
+        "annotations": 4959
+      },
+      "val": {
+        "images": 486,
+        "labels": 486,
+        "matched_pairs": 486,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "unexpected_img_files": 0,
+        "unexpected_lbl_files": 0,
+        "corrupt_images": 0,
+        "empty_label_files": 2,
+        "annotations": 913
+      },
+      "test": {
+        "images": 489,
+        "labels": 489,
+        "matched_pairs": 489,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "unexpected_img_files": 0,
+        "unexpected_lbl_files": 0,
+        "corrupt_images": 0,
+        "empty_label_files": 2,
+        "annotations": 949
+      }
+    },
+    "totals": {
+      "images": 3482,
+      "labels": 3482,
+      "matched_pairs": 3482,
+      "missing_labels": 0,
+      "orphan_labels": 0,
+      "corrupt_images": 0,
+      "empty_label_files": 14,
+      "annotations": 6821
+    },
+    "image_properties": {
+      "width": {
+        "min": 416,
+        "median": 640.0,
+        "max": 640
+      },
+      "height": {
+        "min": 416,
+        "median": 640.0,
+        "max": 640
+      },
+      "formats": {
+        "JPEG": 3482
+      },
+      "modes": {
+        "RGB": 3482
+      },
+      "top_resolutions": {
+        "640x640": 2951,
+        "416x416": 531
+      }
+    },
+    "class_distribution": {
+      "instances_by_split": {
+        "train": {
+          "tire": 1072,
+          "bottle": 453,
+          "plant_container": 1166,
+          "coconut_shell": 646,
+          "drain_inlet": 415,
+          "stagnant_puddle": 1100,
+          "water_holding_waste": 107
+        },
+        "val": {
+          "tire": 96,
+          "bottle": 82,
+          "plant_container": 206,
+          "coconut_shell": 153,
+          "drain_inlet": 84,
+          "stagnant_puddle": 246,
+          "water_holding_waste": 46
+        },
+        "test": {
+          "tire": 156,
+          "bottle": 89,
+          "plant_container": 239,
+          "coconut_shell": 124,
+          "drain_inlet": 79,
+          "stagnant_puddle": 231,
+          "water_holding_waste": 31
+        }
+      },
+      "images_by_split": {
+        "train": {
+          "tire": 363,
+          "bottle": 248,
+          "plant_container": 542,
+          "coconut_shell": 337,
+          "drain_inlet": 352,
+          "stagnant_puddle": 733,
+          "water_holding_waste": 90
+        },
+        "val": {
+          "tire": 47,
+          "bottle": 43,
+          "plant_container": 99,
+          "coconut_shell": 78,
+          "drain_inlet": 75,
+          "stagnant_puddle": 157,
+          "water_holding_waste": 20
+        },
+        "test": {
+          "tire": 45,
+          "bottle": 53,
+          "plant_container": 109,
+          "coconut_shell": 74,
+          "drain_inlet": 73,
+          "stagnant_puddle": 157,
+          "water_holding_waste": 20
+        }
+      },
+      "source_images_by_split": {
+        "train": {
+          "dengue_breeding_site_rf": 860,
+          "mosquito_breeding_habitats_v3_rf": 371,
+          "vistext_mosquito_det": 1276
+        },
+        "val": {
+          "dengue_breeding_site_rf": 131,
+          "mosquito_breeding_habitats_v3_rf": 80,
+          "vistext_mosquito_det": 275
+        },
+        "test": {
+          "dengue_breeding_site_rf": 134,
+          "mosquito_breeding_habitats_v3_rf": 80,
+          "vistext_mosquito_det": 275
+        }
+      }
+    },
+    "empty_background_files": {
+      "count": 14,
+      "by_split": {
+        "test": 2,
+        "train": 10,
+        "val": 2
+      },
+      "examples": [
+        {
+          "split": "train",
+          "image_name": "vistext_mosquito_det__20240701_123904_jpg.rf.2749d991e39fd05f0ee710cfc647193a.jpg",
+          "label_name": "vistext_mosquito_det__20240701_123904_jpg.rf.2749d991e39fd05f0ee710cfc647193a.txt",
+          "source_id": "vistext_mosquito_det",
+          "rf_stem": "20240701_123904"
+        },
+        {
+          "split": "train",
+          "image_name": "vistext_mosquito_det__20240701_124218_jpg.rf.350ea8e44d4b371f73de117e225d8248.jpg",
+          "label_name": "vistext_mosquito_det__20240701_124218_jpg.rf.350ea8e44d4b371f73de117e225d8248.txt",
+          "source_id": "vistext_mosquito_det",
+          "rf_stem": "20240701_124218"
+        },
+        {
+          "split": "train",
+          "image_name": "vistext_mosquito_det__20240701_124706_jpg.rf.f8176d23ef5fd6235467d67cf0b45e4c.jpg",
+          "label_name": "vistext_mosquito_det__20240701_124706_jpg.rf.f8176d23ef5fd6235467d67cf0b45e4c.txt",
+          "source_id": "vistext_mosquito_det",
+          "rf_stem": "20240701_124706"
+        },
+        {
+          "split": "train",
+          "image_name": "vistext_mosquito_det__20240701_125452_jpg.rf.31000747c1e165bc30fe1c0ca60a8edd.jpg",
+          "label_name": "vistext_mosquito_det__20240701_125452_jpg.rf.31000747c1e165bc30fe1c0ca60a8edd.txt",
+          "source_id": "vistext_mosquito_det",
+          "rf_stem": "20240701_125452"
+        },
+        {
+          "split": "train",
+          "image_name": "vistext_mosquito_det__20240701_125456-0-_jpg.rf.9172cc0a8616728136bbea28913348dd.jpg",
+          "label_name": "vistext_mosquito_det__20240701_125456-0-_jpg.rf.9172cc0a8616728136bbea28913348dd.txt",
+          "source_id": "vistext_mosquito_det",
+          "rf_stem": "20240701_125456-0-"
+        },
+        {
+          "split": "train",
+          "image_name": "vistext_mosquito_det__20240701_125459_jpg.rf.ef30456d88f3a6ce1591a3d5137b66ab.jpg",
+          "label_name": "vistext_mosquito_det__20240701_125459_jpg.rf.ef30456d88f3a6ce1591a3d5137b66ab.txt",
+          "source_id": "vistext_mosquito_det",
+          "rf_stem": "20240701_125459"
+        },
+        {
+          "split": "train",
+          "image_name": "vistext_mosquito_det__20240701_125716_jpg.rf.2dfb9e112094e136f8a59401fb7a27fb.jpg",
+          "label_name": "vistext_mosquito_det__20240701_125716_jpg.rf.2dfb9e112094e136f8a59401fb7a27fb.txt",
+          "source_id": "vistext_mosquito_det",
+          "rf_stem": "20240701_125716"
+        },
+        {
+          "split": "train",
+          "image_name": "vistext_mosquito_det__20240701_125744-0-_jpg.rf.2a9c78d2bf0c3265ff08ff140884d985.jpg",
+          "label_name": "vistext_mosquito_det__20240701_125744-0-_jpg.rf.2a9c78d2bf0c3265ff08ff140884d985.txt",
+          "source_id": "vistext_mosquito_det",
+          "rf_stem": "20240701_125744-0-"
+        },
+        {
+          "split": "train",
+          "image_name": "vistext_mosquito_det__20240701_135307_jpg.rf.032976498cc91b6ee5dceccf1ce1be62.jpg",
+          "label_name": "vistext_mosquito_det__20240701_135307_jpg.rf.032976498cc91b6ee5dceccf1ce1be62.txt",
+          "source_id": "vistext_mosquito_det",
+          "rf_stem": "20240701_135307"
+        },
+        {
+          "split": "train",
+          "image_name": "vistext_mosquito_det__IMG_20240701_124014_jpg.rf.7692113d8be553aff0c00f75e3f6d5f8.jpg",
+          "label_name": "vistext_mosquito_det__IMG_20240701_124014_jpg.rf.7692113d8be553aff0c00f75e3f6d5f8.txt",
+          "source_id": "vistext_mosquito_det",
+          "rf_stem": "img_20240701_124014"
+        }
+      ]
+    },
+    "leakage_and_duplicates": {
+      "exact_sha256_within_split_clusters": 0,
+      "exact_sha256_cross_split_clusters": 0,
+      "duplicate_sha256_examples": [],
+      "roboflow_stem_cross_split_leaks": 0,
+      "stem_leak_examples": [],
+      "perceptual_128bit_cross_split_pairs": 0,
+      "perceptual_128bit_leak_examples": [],
+      "eval_rotation_border_artifact_count": 0,
+      "eval_rotation_border_examples": []
+    },
+    "issue_counts": {
+      "bbox_minor_rounding_drift_le_1e4": 122
+    },
+    "issue_examples": [
+      {
+        "issue_type": "bbox_minor_rounding_drift_le_1e4",
+        "split": "train",
+        "label": "dengue_breeding_site_rf__bottle_105_jpg.rf.463f448c9d4c126eb154bd7a2d6d837a.txt",
+        "line": 1,
+        "edges": [
+          0.239843,
+          -1e-06,
+          0.46953,
+          0.970312
+        ]
+      },
+      {
+        "issue_type": "bbox_minor_rounding_drift_le_1e4",
+        "split": "train",
+        "label": "dengue_breeding_site_rf__bottle_161_jpg.rf.34eb2c613f7fcf00678421bb12dafaf9.txt",
+        "line": 1,
+        "edges": [
+          -0.0,
+          0.214062,
+          0.253124,
+          0.896875
+        ]
+      },
+      {
+        "issue_type": "bbox_minor_rounding_drift_le_1e4",
+        "split": "train",
+        "label": "dengue_breeding_site_rf__flowerpot_159_jpg.rf.487f998d0a3a6032cb73cdc5f5cd4245.txt",
+        "line": 4,
+        "edges": [
+          -0.0,
+          0.012499,
+          0.251563,
+          0.714063
+        ]
+      },
+      {
+        "issue_type": "bbox_minor_rounding_drift_le_1e4",
+        "split": "train",
+        "label": "dengue_breeding_site_rf__tire_004_jpg.rf.23792a172c377420aff19b77aa654395.txt",
+        "line": 8,
+        "edges": [
+          -1e-06,
+          0.339063,
+          0.239063,
+          0.7125
+        ]
+      },
+      {
+        "issue_type": "bbox_minor_rounding_drift_le_1e4",
+        "split": "train",
+        "label": "dengue_breeding_site_rf__tire_019_jpg.rf.634756dc4e8fdd28f34d8541a7c8771e.txt",
+        "line": 1,
+        "edges": [
+          -1e-06,
+          0.120313,
+          0.896875,
+          0.926563
+        ]
+      },
+      {
+        "issue_type": "bbox_minor_rounding_drift_le_1e4",
+        "split": "train",
+        "label": "dengue_breeding_site_rf__tire_035_jpg.rf.ea482f3230d56112de42eaa191c9a897.txt",
+        "line": 1,
+        "edges": [
+          0.609375,
+          0.135938,
+          1.000001,
+          0.8125
+        ]
+      },
+      {
+        "issue_type": "bbox_minor_rounding_drift_le_1e4",
+        "split": "train",
+        "label": "dengue_breeding_site_rf__tire_052_jpg.rf.f4fb888baa8c83c77c7e735fc071d333.txt",
+        "line": 2,
+        "edges": [
+          -0.0,
+          0.6,
+          0.376563,
+          0.873438
+        ]
+      },
+      {
+        "issue_type": "bbox_minor_rounding_drift_le_1e4",
+        "split": "train",
+        "label": "dengue_breeding_site_rf__tire_063_jpg.rf.965ed7a9048f5b1af973c35a22d9d183.txt",
+        "line": 2,
+        "edges": [
+          -0.0,
+          0.169922,
+          0.996874,
+          0.680078
+        ]
+      },
+      {
+        "issue_type": "bbox_minor_rounding_drift_le_1e4",
+        "split": "train",
+        "label": "dengue_breeding_site_rf__tire_072_jpg.rf.a909a4f9add7468eb1373950bfd48c9f.txt",
+        "line": 1,
+        "edges": [
+          0.03125,
+          0.504687,
+          0.85,
+          1.000001
+        ]
+      },
+      {
+        "issue_type": "bbox_minor_rounding_drift_le_1e4",
+        "split": "train",
+        "label": "dengue_breeding_site_rf__tire_085_jpg.rf.c9b694e08b322deedcf67111bf5ae8d5.txt",
+        "line": 4,
+        "edges": [
+          0.846876,
+          0.487501,
+          1.000001,
+          0.640625
+        ]
+      }
+    ]
+  },
+  "water_seg_v1": {
+    "dataset_dir": "/home/antigravity/Atik-Shahriar007/DengueScan-BD/data/processed/water_seg_v1",
+    "task_type": "segmentation",
+    "data_yaml": {
+      "path": "/home/antigravity/Atik-Shahriar007/DengueScan-BD/data/processed/water_seg_v1",
+      "train": "images/train",
+      "val": "images/val",
+      "test": "images/test",
+      "nc": 2,
+      "names": {
+        "0": "tire_with_water",
+        "1": "vase_with_water"
+      }
+    },
+    "per_split_summary": {
+      "train": {
+        "images": 99,
+        "labels": 99,
+        "matched_pairs": 99,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "unexpected_img_files": 0,
+        "unexpected_lbl_files": 0,
+        "corrupt_images": 0,
+        "empty_label_files": 1,
+        "annotations": 180
+      },
+      "val": {
+        "images": 16,
+        "labels": 16,
+        "matched_pairs": 16,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "unexpected_img_files": 0,
+        "unexpected_lbl_files": 0,
+        "corrupt_images": 0,
+        "empty_label_files": 0,
+        "annotations": 32
+      },
+      "test": {
+        "images": 18,
+        "labels": 18,
+        "matched_pairs": 18,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "unexpected_img_files": 0,
+        "unexpected_lbl_files": 0,
+        "corrupt_images": 0,
+        "empty_label_files": 0,
+        "annotations": 33
+      }
+    },
+    "totals": {
+      "images": 133,
+      "labels": 133,
+      "matched_pairs": 133,
+      "missing_labels": 0,
+      "orphan_labels": 0,
+      "corrupt_images": 0,
+      "empty_label_files": 1,
+      "annotations": 245
+    },
+    "image_properties": {
+      "width": {
+        "min": 640,
+        "median": 640.0,
+        "max": 640
+      },
+      "height": {
+        "min": 640,
+        "median": 640.0,
+        "max": 640
+      },
+      "formats": {
+        "JPEG": 133
+      },
+      "modes": {
+        "RGB": 133
+      },
+      "top_resolutions": {
+        "640x640": 133
+      }
+    },
+    "class_distribution": {
+      "instances_by_split": {
+        "train": {
+          "tire_with_water": 54,
+          "vase_with_water": 126
+        },
+        "val": {
+          "tire_with_water": 7,
+          "vase_with_water": 25
+        },
+        "test": {
+          "tire_with_water": 9,
+          "vase_with_water": 24
+        }
+      },
+      "images_by_split": {
+        "train": {
+          "tire_with_water": 42,
+          "vase_with_water": 56
+        },
+        "val": {
+          "tire_with_water": 6,
+          "vase_with_water": 10
+        },
+        "test": {
+          "tire_with_water": 9,
+          "vase_with_water": 9
+        }
+      },
+      "source_images_by_split": {
+        "train": {
+          "vistext_water_seg": 99
+        },
+        "val": {
+          "vistext_water_seg": 16
+        },
+        "test": {
+          "vistext_water_seg": 18
+        }
+      }
+    },
+    "empty_background_files": {
+      "count": 1,
+      "by_split": {
+        "train": 1
+      },
+      "examples": [
+        {
+          "split": "train",
+          "image_name": "vistext_water_seg__IMG_20240701_140519_jpg.rf.ff5a4783923a8141e6b7bbac6a9d0fa6.jpg",
+          "label_name": "vistext_water_seg__IMG_20240701_140519_jpg.rf.ff5a4783923a8141e6b7bbac6a9d0fa6.txt",
+          "source_id": "vistext_water_seg",
+          "rf_stem": "img_20240701_140519"
+        }
+      ]
+    },
+    "leakage_and_duplicates": {
+      "exact_sha256_within_split_clusters": 0,
+      "exact_sha256_cross_split_clusters": 0,
+      "duplicate_sha256_examples": [],
+      "roboflow_stem_cross_split_leaks": 0,
+      "stem_leak_examples": [],
+      "perceptual_128bit_cross_split_pairs": 0,
+      "perceptual_128bit_leak_examples": [],
+      "eval_rotation_border_artifact_count": 0,
+      "eval_rotation_border_examples": []
+    },
+    "issue_counts": {},
+    "issue_examples": [],
+    "polygon_stats": {
+      "distinct_vertex_count": {
+        "min": 7,
+        "median": 41.0,
+        "max": 694
+      }
+    }
+  },
+  "reconciliation_and_drive_parity": {
+    "all_manifests_match_drive": true,
+    "manifest_sha_comparison": {
+      "ambiguous_scene_pairs.jsonl": {
+        "local_sha256": "5e7331276ce440d298e465a6bdcfcd9d0eb8472054fac04738a910a0ef24a350",
+        "drive_sha256": "5e7331276ce440d298e465a6bdcfcd9d0eb8472054fac04738a910a0ef24a350",
+        "matches_drive": true
+      },
+      "excluded_records.jsonl": {
+        "local_sha256": "8fea8781868a1bb8aa5483d0b2d197ab37ee2e6c69a2146e87c8cb1a3a709dd8",
+        "drive_sha256": "8fea8781868a1bb8aa5483d0b2d197ab37ee2e6c69a2146e87c8cb1a3a709dd8",
+        "matches_drive": true
+      },
+      "polygon_conversions.jsonl": {
+        "local_sha256": "bfa747a472635a4700eb27c3213b2c34c10ac82af94c827f6212954805a7719f",
+        "drive_sha256": "bfa747a472635a4700eb27c3213b2c34c10ac82af94c827f6212954805a7719f",
+        "matches_drive": true
+      },
+      "quarantined_records.jsonl": {
+        "local_sha256": "455715fcab9087e40fc304cc566cbf839274e4adfd248e5831000059bd31bc91",
+        "drive_sha256": "455715fcab9087e40fc304cc566cbf839274e4adfd248e5831000059bd31bc91",
+        "matches_drive": true
+      },
+      "retained_records.jsonl": {
+        "local_sha256": "8ef4512b44a0dfd3a5add38ecef13b5e29118e451aafcf75dffbddac3f7ff65a",
+        "drive_sha256": "8ef4512b44a0dfd3a5add38ecef13b5e29118e451aafcf75dffbddac3f7ff65a",
+        "matches_drive": true
+      },
+      "scene_clusters.jsonl": {
+        "local_sha256": "72041aeedf7634fef7a84e551464b76dbe9cb5ecb69ec554ce12bbb02f41a2cf",
+        "drive_sha256": "72041aeedf7634fef7a84e551464b76dbe9cb5ecb69ec554ce12bbb02f41a2cf",
+        "matches_drive": true
+      },
+      "unselected_siblings.jsonl": {
+        "local_sha256": "2c1dcc2a003dae46015813783223a2bec9304962abe7c70c259bf9cbe8892e89",
+        "drive_sha256": "2c1dcc2a003dae46015813783223a2bec9304962abe7c70c259bf9cbe8892e89",
+        "matches_drive": true
+      },
+      "water_seg_split_records.jsonl": {
+        "local_sha256": "1e79c4a67d1b74b2e9aea96c5372be643f74c7d6b69c526852cc3595fc83a096",
+        "drive_sha256": "1e79c4a67d1b74b2e9aea96c5372be643f74c7d6b69c526852cc3595fc83a096",
+        "matches_drive": true
+      }
+    },
+    "yaml_consistency": {
+      "detection_v1": {
+        "local_path": "/home/antigravity/Atik-Shahriar007/DengueScan-BD/data/processed/detection_v1",
+        "drive_path": "/content/drive/MyDrive/DengueScan-BD/processed/detection_v1",
+        "schema_fields_match_drive": true
+      },
+      "water_seg_v1": {
+        "local_path": "/home/antigravity/Atik-Shahriar007/DengueScan-BD/data/processed/water_seg_v1",
+        "drive_path": "/content/drive/MyDrive/DengueScan-BD/processed/water_seg_v1",
+        "schema_fields_match_drive": true
+      }
+    },
+    "detection_v1_reconciliation": {
+      "manifest_rows": 3482,
+      "disk_matched_pairs": 3482,
+      "missing_on_disk": 0,
+      "extra_on_disk": 0,
+      "sha256_mismatches": 0,
+      "annotation_count_mismatches": 0
+    },
+    "water_seg_v1_reconciliation": {
+      "manifest_rows": 133,
+      "disk_matched_pairs": 133,
+      "missing_on_disk": 0,
+      "extra_on_disk": 0,
+      "sha256_mismatches": 0,
+      "polygon_count_mismatches": 0
+    },
+    "cross_pipeline_lock_check": {
+      "sha256_mismatches": 0,
+      "vistext_stem_mismatches": 0,
+      "sha256_examples": [],
+      "stem_examples": []
+    }
+  }
+}

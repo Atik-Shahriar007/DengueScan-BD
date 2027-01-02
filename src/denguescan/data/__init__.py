@@ -48,6 +48,10 @@ from denguescan.data.polygon_converter import (
     compute_bbox_iou,
     validate_and_convert_polygon,
 )
+from denguescan.data.post_harmonization_validator import (
+    render_post_harmonization_validation_markdown,
+    validate_processed_datasets,
+)
 from denguescan.data.quality_filters import (
     StudioClipartScore,
     StudioFilterConfig,
@@ -118,12 +122,14 @@ __all__ = [
     "normalize_roboflow_stem",
     "render_harmonization_markdown",
     "render_markdown_report",
+    "render_post_harmonization_validation_markdown",
     "render_preliminary_class_comparison_markdown",
     "render_vistext_csv_markdown",
     "resolve_extracted_dataset_root",
     "safe_extract_zip",
     "summarize_numeric",
     "validate_and_convert_polygon",
+    "validate_processed_datasets",
     "verify_expected_raw_archives",
     "verify_zero_split_leakage",
     "write_json_report",
