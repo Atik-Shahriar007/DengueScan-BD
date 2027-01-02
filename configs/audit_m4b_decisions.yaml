@@ -1,0 +1,309 @@
+# =============================================================================
+# DengueScan-BD — Milestone 4B Stage A Structured Dataset Audit Decisions
+# =============================================================================
+# Reviewer status values:
+#   - confirmed    : Visually verified correction safe to apply programmatically
+#                    without fabricating bounding-box coordinates.
+#   - rejected     : Visually verified valid label; keep unchanged.
+#   - needs_review : Confirmed or suspected issue requiring human bbox drawing
+#                    or taxonomy sign-off before editing.
+#
+# Experimental rule: NO test-split images appear in this audit record.
+
+schema_version: "1.0.0"
+base_dataset_release: "detection_v1"
+target_dataset_release: "detection_v1_1"
+baseline_experiment_id: "baseline_yolo11n_20270102_074108"
+audited_splits:
+  - "train"
+  - "val"
+test_split_modified: false
+
+decisions:
+  # ---------------------------------------------------------------------------
+  # 1. CONFIRMED MISLABEL (1-line class_id change, exact GT bbox preserved)
+  # ---------------------------------------------------------------------------
+  - image_filename: "vistext_mosquito_det__IMG_20240701_125651_jpg.rf.feeab3ad2910dc2a673d17f4d230fb66.jpg"
+    split: "val"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "drain_inlet"
+    issue_identified: "Incorrect class assignment on single-box GT label"
+    evidence: "Visual inspection confirms line 1 (4 0.269531 0.226562 0.116406 0.171094) tightly boxes a red-capped Coca-Cola plastic bottle on a concrete ledge, not a drain inlet."
+    proposed_correction: "relabel_class_id: line 1 from 4 (drain_inlet) to 1 (bottle)"
+    action:
+      type: "relabel_line"
+      line_number: 1
+      old_class_id: 4
+      new_class_id: 1
+    final_decision: "Change class_id 4 -> 1 on line 1 while keeping exact original bbox coordinates."
+    reviewer_status: "confirmed"
+
+  # ---------------------------------------------------------------------------
+  # 2. CONFIRMED POISONED EMPTY-LABEL TRAIN IMAGES (7 positive images with 0 labels)
+  # ---------------------------------------------------------------------------
+  - image_filename: "vistext_mosquito_det__20240701_125452_jpg.rf.31000747c1e165bc30fe1c0ca60a8edd.jpg"
+    split: "train"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Unlabeled positive habitat scene stored with 0-line empty label"
+    evidence: "Visual inspection of train empty-label contact sheet shows an open concrete drain inlet and a clear plastic water bottle."
+    proposed_correction: "Exclude from detection_v1_1/train until human annotator draws drain_inlet and bottle boxes."
+    action:
+      type: "exclude_image"
+      reason: "m4b_unlabeled_positive_habitat_empty_label_train"
+    final_decision: "Remove from train in detection_v1_1 (preserved untouched in detection_v1)."
+    reviewer_status: "confirmed"
+
+  - image_filename: "vistext_mosquito_det__20240701_125456-0-_jpg.rf.9172cc0a8616728136bbea28913348dd.jpg"
+    split: "train"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Unlabeled positive habitat scene stored with 0-line empty label"
+    evidence: "Visual inspection shows an open concrete drain inlet with standing water and a blue-labeled plastic bottle."
+    proposed_correction: "Exclude from detection_v1_1/train until human annotator draws drain_inlet and bottle boxes."
+    action:
+      type: "exclude_image"
+      reason: "m4b_unlabeled_positive_habitat_empty_label_train"
+    final_decision: "Remove from train in detection_v1_1 (preserved untouched in detection_v1)."
+    reviewer_status: "confirmed"
+
+  - image_filename: "vistext_mosquito_det__20240701_125459_jpg.rf.ef30456d88f3a6ce1591a3d5137b66ab.jpg"
+    split: "train"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Unlabeled positive habitat scene stored with 0-line empty label"
+    evidence: "Visual inspection shows a prominent open concrete drain inlet holding water and a plastic water bottle."
+    proposed_correction: "Exclude from detection_v1_1/train until human annotator draws drain_inlet and bottle boxes."
+    action:
+      type: "exclude_image"
+      reason: "m4b_unlabeled_positive_habitat_empty_label_train"
+    final_decision: "Remove from train in detection_v1_1 (preserved untouched in detection_v1)."
+    reviewer_status: "confirmed"
+
+  - image_filename: "vistext_mosquito_det__20240701_125716_jpg.rf.2dfb9e112094e136f8a59401fb7a27fb.jpg"
+    split: "train"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Unlabeled positive habitat scene stored with 0-line empty label"
+    evidence: "Visual inspection shows a clear blue-labeled plastic bottle resting on top of the pink concrete drain slab."
+    proposed_correction: "Exclude from detection_v1_1/train until human annotator boxes bottle."
+    action:
+      type: "exclude_image"
+      reason: "m4b_unlabeled_positive_habitat_empty_label_train"
+    final_decision: "Remove from train in detection_v1_1 (preserved untouched in detection_v1)."
+    reviewer_status: "confirmed"
+
+  - image_filename: "vistext_mosquito_det__20240701_125744-0-_jpg.rf.2a9c78d2bf0c3265ff08ff140884d985.jpg"
+    split: "train"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Unlabeled positive habitat scene stored with 0-line empty label"
+    evidence: "Visual inspection shows two plastic water bottles held next to a concrete drain."
+    proposed_correction: "Exclude from detection_v1_1/train until human annotator boxes both bottles."
+    action:
+      type: "exclude_image"
+      reason: "m4b_unlabeled_positive_habitat_empty_label_train"
+    final_decision: "Remove from train in detection_v1_1 (preserved untouched in detection_v1)."
+    reviewer_status: "confirmed"
+
+  - image_filename: "vistext_mosquito_det__20240701_135307_jpg.rf.032976498cc91b6ee5dceccf1ce1be62.jpg"
+    split: "train"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Unlabeled positive habitat scene stored with 0-line empty label"
+    evidence: "Visual inspection shows multiple potted plant containers holding visible water and plants."
+    proposed_correction: "Exclude from detection_v1_1/train until human annotator boxes plant_container instances."
+    action:
+      type: "exclude_image"
+      reason: "m4b_unlabeled_positive_habitat_empty_label_train"
+    final_decision: "Remove from train in detection_v1_1 (preserved untouched in detection_v1)."
+    reviewer_status: "confirmed"
+
+  - image_filename: "vistext_mosquito_det__IMG_20240701_124014_jpg.rf.7692113d8be553aff0c00f75e3f6d5f8.jpg"
+    split: "train"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Unlabeled positive habitat scene stored with 0-line empty label"
+    evidence: "Visual inspection shows a concrete open drain inlet directly behind a tree trunk."
+    proposed_correction: "Exclude from detection_v1_1/train until human annotator boxes drain_inlet."
+    action:
+      type: "exclude_image"
+      reason: "m4b_unlabeled_positive_habitat_empty_label_train"
+    final_decision: "Remove from train in detection_v1_1 (preserved untouched in detection_v1)."
+    reviewer_status: "confirmed"
+
+  # ---------------------------------------------------------------------------
+  # 3. REJECTED FLAGS (Visually verified valid labels — keep unchanged)
+  # ---------------------------------------------------------------------------
+  - image_filename: "mosquito_breeding_habitats_v3_rf__image5r_jpeg.rf.070da3d6ff1e84f0fdf2ee5a1a4185f7.jpg"
+    split: "val"
+    source_dataset: "mosquito_breeding_habitats_v3_rf"
+    class_name: "stagnant_puddle"
+    issue_identified: "Flagged by full-frame bbox geometry check (area=1.000)"
+    evidence: "Visual inspection shows a legitimate close-up stagnant puddle spanning the full tiled pavement frame."
+    proposed_correction: "Keep original full-frame stagnant_puddle annotation unchanged."
+    final_decision: "Retain unchanged."
+    reviewer_status: "rejected"
+
+  - image_filename: "vistext_mosquito_det__20240701_123904_jpg.rf.2749d991e39fd05f0ee710cfc647193a.jpg"
+    split: "train"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Empty-label background audit"
+    evidence: "Visual inspection confirms bare pavement with shoe; no habitat container present."
+    proposed_correction: "Retain as valid negative background image."
+    final_decision: "Retain unchanged."
+    reviewer_status: "rejected"
+
+  - image_filename: "vistext_mosquito_det__20240701_124218_jpg.rf.350ea8e44d4b371f73de117e225d8248.jpg"
+    split: "train"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Empty-label background audit"
+    evidence: "Visual inspection confirms outdoor plant against brick wall with no visible container."
+    proposed_correction: "Retain as valid negative background image."
+    final_decision: "Retain unchanged."
+    reviewer_status: "rejected"
+
+  - image_filename: "vistext_mosquito_det__20240701_124706_jpg.rf.f8176d23ef5fd6235467d67cf0b45e4c.jpg"
+    split: "train"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Empty-label background audit"
+    evidence: "Visual inspection confirms flat paper scrap on pavement with no water-holding container."
+    proposed_correction: "Retain as valid negative background image."
+    final_decision: "Retain unchanged."
+    reviewer_status: "rejected"
+
+  # ---------------------------------------------------------------------------
+  # 4. NEEDS HUMAN BBOX REVIEW (Do NOT fabricate coordinates programmatically)
+  # ---------------------------------------------------------------------------
+  - image_filename: "vistext_mosquito_det__20240701_125453_jpg.rf.d12f1930b70278e56ebf752925207cb3.jpg"
+    split: "val"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Unlabeled positive habitat scene in val (0-line empty label)"
+    evidence: "Visual inspection shows open drain inlet, secondary drain opening, and two plastic bottles."
+    proposed_correction: "Manual annotation pass in CVAT/Roboflow to box drain_inlet and bottle instances."
+    final_decision: "Deferred pending human bounding-box drawing (do not invent boxes automatically)."
+    reviewer_status: "needs_review"
+
+  - image_filename: "vistext_mosquito_det__20240701_125456_jpg.rf.0614f83e13eb565959273974f3332785.jpg"
+    split: "val"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "background_empty"
+    issue_identified: "Unlabeled positive habitat scene in val (0-line empty label)"
+    evidence: "Visual inspection shows open concrete drain with standing water and a clear blue-labeled bottle."
+    proposed_correction: "Manual annotation pass in CVAT/Roboflow to box drain_inlet and bottle instances."
+    final_decision: "Deferred pending human bounding-box drawing."
+    reviewer_status: "needs_review"
+
+  - image_filename: "vistext_mosquito_det__istockphoto-515197420-612x612_jpg.rf.cc498efab193427cd743e66277757948.jpg"
+    split: "val"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "tire"
+    issue_identified: "Missing annotation on partially visible left-edge tire"
+    evidence: "High-conf BG_FP (0.9049) visually matches a real partially visible tire on the left border."
+    proposed_correction: "Manual box addition for left-edge tire during annotation pass."
+    final_decision: "Deferred pending human bounding-box drawing."
+    reviewer_status: "needs_review"
+
+  - image_filename: "vistext_mosquito_det__istockphoto-1402237639-612x612_jpg.rf.ae9b6d4be3c97b2eabe74a16cdd8911d.jpg"
+    split: "val"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "tire"
+    issue_identified: "Incomplete crowd labeling on dense tire pile"
+    evidence: "Only ~10 of ~25 visible tires are annotated; ~15 real tires flagged as BG_FP (conf up to 0.8115)."
+    proposed_correction: "Exhaustively annotate visible tires or mark crowd scene guideline."
+    final_decision: "Deferred pending human crowd annotation."
+    reviewer_status: "needs_review"
+
+  - image_filename: "vistext_mosquito_det__20240701_140518_jpg.rf.9d2ccb5b75053c808b780a229a8d22fb.jpg"
+    split: "val"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "plant_container"
+    issue_identified: "Missing annotation on beige flowerpot behind foreground black pot"
+    evidence: "High-conf BG_FP (0.8609) visually matches a real beige flowerpot."
+    proposed_correction: "Manual box addition for background beige flowerpot."
+    final_decision: "Deferred pending human bounding-box drawing."
+    reviewer_status: "needs_review"
+
+  - image_filename: "vistext_mosquito_det__20240701_153544-0-_jpg.rf.c9297f61d63d83b3cf10f4dcac6b4c7f.jpg"
+    split: "val"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "plant_container"
+    issue_identified: "Missing annotations on two cut-bottle planters holding growing plants"
+    evidence: "High-conf BG_FPs (0.8122, 0.7883) visually match real cut-bottle planters."
+    proposed_correction: "Manual box addition under plant_container guideline."
+    final_decision: "Deferred pending human bounding-box drawing."
+    reviewer_status: "needs_review"
+
+  - image_filename: "dengue_breeding_site_rf__flowerpot_055_jpg.rf.5343980b78f456333dbd3e72fc57b754.jpg"
+    split: "val"
+    source_dataset: "dengue_breeding_site_rf"
+    class_name: "plant_container"
+    issue_identified: "Missing annotations on two terracotta flowerpots at left/right stand edges"
+    evidence: "High-conf BG_FPs (0.8108, 0.71) visually match real terracotta flowerpots."
+    proposed_correction: "Manual box addition for both edge terracotta pots."
+    final_decision: "Deferred pending human bounding-box drawing."
+    reviewer_status: "needs_review"
+
+  - image_filename: "vistext_mosquito_det__20240912_183121_jpg.rf.b641e8f19e6a0875916952d83d87d256.jpg"
+    split: "val"
+    source_dataset: "vistext_mosquito_det"
+    class_name: "coconut_shell"
+    issue_identified: "Missing annotation on second coconut shell below labeled shell"
+    evidence: "High-conf BG_FP (0.8187) visually matches a second real coconut shell."
+    proposed_correction: "Manual box addition for second coconut shell."
+    final_decision: "Deferred pending human bounding-box drawing."
+    reviewer_status: "needs_review"
+
+  - image_filename: "mosquito_breeding_habitats_v3_rf__aguaacumulada10_jpeg.rf.23b2d804b258d06678881f63c3f2405a.jpg"
+    split: "val"
+    source_dataset: "mosquito_breeding_habitats_v3_rf"
+    class_name: "water_holding_waste"
+    issue_identified: "Taxonomy ambiguity: potted plants/saucers labeled water_holding_waste"
+    evidence: "Visual inspection shows plant pots/saucers with green plants growing out of them."
+    proposed_correction: "Relabel active plant pots/saucers as plant_container after guideline sign-off."
+    final_decision: "Deferred pending human taxonomy approval."
+    reviewer_status: "needs_review"
+
+  - image_filename: "mosquito_breeding_habitats_v3_rf__aguaacumulada12_jpeg.rf.ebea6ff9ef7df32c20c9b9fd503faba5.jpg"
+    split: "val"
+    source_dataset: "mosquito_breeding_habitats_v3_rf"
+    class_name: "water_holding_waste"
+    issue_identified: "Taxonomy ambiguity: reusable buckets/tubs labeled water_holding_waste"
+    evidence: "Visual inspection shows 7 rigid tubs/buckets; baseline confuses 2 as plant_container (0.91, 0.56)."
+    proposed_correction: "Clarify whether reusable buckets remain water_holding_waste or split into future container class."
+    final_decision: "Deferred pending taxonomy decision."
+    reviewer_status: "needs_review"
+
+  - image_filename: "mosquito_breeding_habitats_v3_rf__aguaacumulada19_jpeg.rf.940f58d74c300146348328676c02ab8a.jpg"
+    split: "val"
+    source_dataset: "mosquito_breeding_habitats_v3_rf"
+    class_name: "water_holding_waste"
+    issue_identified: "Taxonomy ambiguity: potted plant saucer labeled water_holding_waste"
+    evidence: "Bottom-left/right boxes cover flowerpots/saucers containing living plants."
+    proposed_correction: "Relabel active plant saucers to plant_container after guideline sign-off."
+    final_decision: "Deferred pending human taxonomy approval."
+    reviewer_status: "needs_review"
+
+  - image_filename: "mosquito_breeding_habitats_v3_rf__image1566_jpeg.rf.79af51e7c0e921b9d72b114d9f1621d2.jpg"
+    split: "val"
+    source_dataset: "mosquito_breeding_habitats_v3_rf"
+    class_name: "stagnant_puddle"
+    issue_identified: "Inconsistent partial-puddle box boundary"
+    evidence: "GT boxes only the right half of a connected muddy puddle; model predicted full extent (LOC, 0.52)."
+    proposed_correction: "Tightly enclose the full contiguous standing-water boundary per new puddle guideline."
+    final_decision: "Deferred pending human polygon/bbox redraw."
+    reviewer_status: "needs_review"
+
+  - image_filename: "dengue_breeding_site_rf__watersite_967_jpg.rf.c0f3eb922b9691f1cb7d2887b64a2232.jpg"
+    split: "val"
+    source_dataset: "dengue_breeding_site_rf"
+    class_name: "stagnant_puddle"
+    issue_identified: "Low-light glare with large overlapping ambiguous puddle boxes"
+    evidence: "Visual inspection shows dark reflective wet scene where objective puddle boundaries are unclear."
+    proposed_correction: "Human review to decide whether to redraw discrete puddles or exclude unannotatable low-light frame."
+    final_decision: "Deferred pending human review."
+    reviewer_status: "needs_review"

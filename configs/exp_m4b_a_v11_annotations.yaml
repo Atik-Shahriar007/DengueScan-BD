@@ -1,0 +1,97 @@
+# =============================================================================
+# DengueScan-BD — Milestone 4B Experiment A: Improved Annotations (detection_v1_1)
+# =============================================================================
+# SINGLE-VARIABLE CHANGE vs baseline_yolo11n.yaml:
+#   dataset.release_id: "detection_v1" -> "detection_v1_1"
+#   (7 poisoned empty-label train images excluded; 1 confirmed val class_id
+#    fix drain_inlet->bottle; test split 100% untouched.)
+# All hyperparameters, seed (42), model (yolo11n.pt), and imgsz (640) identical.
+
+schema_version: "1.0.0"
+
+experiment:
+  prefix: "m4b_exp_a_v11_yolo11n"
+  description: >
+    Controlled Experiment A: baseline YOLO11n trained on detection_v1_1
+    with only visually confirmed Stage A audit corrections applied.
+  notes: "Compare directly against baseline_yolo11n_20270102_074108 on val split."
+
+model:
+  architecture: "yolo11n"
+  pretrained_weights: "yolo11n.pt"
+  pretrained: true
+  task: "detect"
+
+dataset:
+  release_id: "detection_v1_1"
+  taxonomy_status: "CANDIDATE_CANONICAL_V1"
+  expected_nc: 7
+  expected_classes:
+    0: "tire"
+    1: "bottle"
+    2: "plant_container"
+    3: "coconut_shell"
+    4: "drain_inlet"
+    5: "stagnant_puddle"
+    6: "water_holding_waste"
+  expected_splits:
+    train: 2500
+    val: 486
+    test: 489
+  expected_total_images: 3475
+  expected_total_annotations: 6821
+  expected_class_annotations:
+    tire: 1324
+    bottle: 625
+    plant_container: 1611
+    coconut_shell: 923
+    drain_inlet: 577
+    stagnant_puddle: 1577
+    water_holding_waste: 184
+  expected_manifests_count: 8
+
+paths:
+  colab_drive_root: "/content/drive/MyDrive/DengueScan-BD"
+  drive_dataset_relpath: "processed/detection_v1_1"
+  drive_experiments_relpath: "experiments"
+  colab_local_runtime_root: "/content/denguescan_runtime"
+  local_dataset_dir: "data/processed/detection_v1_1"
+  local_experiments_dir: "outputs/experiments"
+  local_reports_dir: "reports/experiments"
+
+training:
+  epochs: 100
+  batch_size: 16
+  imgsz: 640
+  seed: 42
+  deterministic: true
+  patience: 20
+  optimizer: "auto"
+  device: "auto"
+  workers: 2
+  amp: true
+  cache: false
+  save_period: 5
+  cos_lr: false
+  close_mosaic: 10
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 1.0
+  mixup: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+
+evaluation:
+  val_split: "val"
+  test_split: "test"
+  conf: 0.001
+  iou: 0.6
+  max_det: 300
+  plots: true
+  focus_minority_classes:
+    - "water_holding_waste"
+    - "stagnant_puddle"

@@ -35,6 +35,9 @@ Every future training experiment must document:
 | Exp ID | Date (UTC) | Pipeline | Model | Dataset Version | ImgSz | Seed | Val mAP@50 | Val mAP@50-95 | Test mAP@50 | Test mAP@50-95 | Git SHA | Notes |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
 | `baseline_yolo11n_20270102_074108` (`EXP-001`) | `2027-01-02T08:50:35Z` | `object_detection` | `yolo11n` (`yolo11n.pt`) | `detection_v1` (`1x`) | 640 | 42 | **0.8261** | **0.5720** | **0.7842** | **0.5551** | `5c9dbc3` | Tesla T4 (`14.56 GB`), `best_epoch=77/97` (`patience=20`). Weak classes: `stagnant_puddle` (`test` mAP50 `0.5552`) & `water_holding_waste` (`test` mAP50 `0.4620`). See [`milestone4a_baseline_error_analysis.md`](milestone4a_baseline_error_analysis.md). |
+| *`m4b_exp_a_v11_yolo11n`* (`EXP-002A`) | *Pending Colab T4 run* | `object_detection` | `yolo11n` (`yolo11n.pt`) | `detection_v1_1` (`1x`) | 640 | 42 | *—* | *—* | *—* | *—* | *TBD* | Single-variable vs `EXP-001`: `7` poisoned empty `train` positives removed + `1` `val` mislabel fixed (`drain_inlet→bottle`). Config: [`exp_m4b_a_v11_annotations.yaml`](../configs/exp_m4b_a_v11_annotations.yaml). |
+| *`m4b_exp_b_imgsz800_yolo11n`* (`EXP-002B`) | *Pending Colab T4 run* | `object_detection` | `yolo11n` (`yolo11n.pt`) | `detection_v1` (`1x`) | 800 | 42 | *—* | *—* | *—* | *—* | *TBD* | Single-variable vs `EXP-001`: `imgsz=800` for small puddles/waste. Config: [`exp_m4b_b_imgsz800.yaml`](../configs/exp_m4b_b_imgsz800.yaml). |
+| *`m4b_exp_c_closemosaic0_yolo11n`* (`EXP-002C`) | *Pending Colab T4 run* | `object_detection` | `yolo11n` (`yolo11n.pt`) | `detection_v1` (`1x`) | 640 | 42 | *—* | *—* | *—* | *—* | *TBD* | Single-variable vs `EXP-001`: `close_mosaic=0` to avoid epoch 90→91 cliff. Config: [`exp_m4b_c_regularization.yaml`](../configs/exp_m4b_c_regularization.yaml). |
 
 ---
 

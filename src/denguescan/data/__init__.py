@@ -26,6 +26,10 @@ from denguescan.data.auditor import (
     audit_from_schema,
     summarize_numeric,
 )
+from denguescan.data.dataset_versioning import (
+    build_versioned_dataset,
+    load_audit_decisions,
+)
 from denguescan.data.harmonizer import (
     ensure_extracted_sources,
     harmonize_and_split_datasets,
@@ -109,6 +113,7 @@ __all__ = [
     "audit_dataset_with_records",
     "audit_from_schema",
     "build_bounded_scene_clusters",
+    "build_versioned_dataset",
     "check_mbh_waste_stem_quarantine",
     "choose_canonical_1x_image",
     "compute_bbox_iou",
@@ -119,6 +124,7 @@ __all__ = [
     "harmonize_and_split_datasets",
     "inspect_vistext_csv",
     "inspect_zip_archive",
+    "load_audit_decisions",
     "normalize_roboflow_stem",
     "render_harmonization_markdown",
     "render_markdown_report",
