@@ -1,5 +1,28 @@
 {
   "schema_version": "1.0.0",
   "description": "Tracked metadata registry for trained model artifacts stored externally (e.g., Google Drive). Model weights (.pt, .onnx) must never be committed to Git.",
-  "models": []
+  "models": [
+    {
+      "model_id": "baseline_yolo11n_20270102_074108",
+      "pipeline": "object_detection",
+      "architecture": "yolo11n",
+      "initial_weights": "yolo11n.pt",
+      "dataset_release": "detection_v1",
+      "nc": 7,
+      "imgsz": 640,
+      "seed": 42,
+      "best_epoch": 77,
+      "epochs_completed": 97,
+      "hardware": "Tesla T4 (14.56 GB)",
+      "git_sha": "5c9dbc338cd3305bdcc5e5d73a92c83384968d10",
+      "metrics": {
+        "val_mAP50": 0.8261,
+        "val_mAP50_95": 0.5720,
+        "test_mAP50": 0.7842,
+        "test_mAP50_95": 0.5551
+      },
+      "external_artifact_uri": "https://drive.google.com/drive/folders/1dcu__96UHh6jyWv916rbwpdxUrQdAS3R",
+      "checkpoint_relpath": "weights/best.pt"
+    }
+  ]
 }

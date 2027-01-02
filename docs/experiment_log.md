@@ -34,7 +34,7 @@ Every future training experiment must document:
 
 | Exp ID | Date (UTC) | Pipeline | Model | Dataset Version | ImgSz | Seed | Val mAP@50 | Val mAP@50-95 | Test mAP@50 | Test mAP@50-95 | Git SHA | Notes |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| *EXP-001* | *Pending Colab GPU run* | *`object_detection`* | *`yolo11n` (`yolo11n.pt`)* | *`detection_v1` (`1x`)* | *640* | *42* | *—* | *—* | *—* | *—* | *TBD at Colab run* | *Pipeline implemented & locally tested (`25/25` pytest); actual GPU training not yet executed* |
+| `baseline_yolo11n_20270102_074108` (`EXP-001`) | `2027-01-02T08:50:35Z` | `object_detection` | `yolo11n` (`yolo11n.pt`) | `detection_v1` (`1x`) | 640 | 42 | **0.8261** | **0.5720** | **0.7842** | **0.5551** | `5c9dbc3` | Tesla T4 (`14.56 GB`), `best_epoch=77/97` (`patience=20`). Weak classes: `stagnant_puddle` (`test` mAP50 `0.5552`) & `water_holding_waste` (`test` mAP50 `0.4620`). See [`milestone4a_baseline_error_analysis.md`](milestone4a_baseline_error_analysis.md). |
 
 ---
 
